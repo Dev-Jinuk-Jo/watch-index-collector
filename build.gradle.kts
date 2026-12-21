@@ -65,6 +65,20 @@ val linuxHelperBuild by
         )
     }
 
+val nativeDirectory = layout.buildDirectory.dir("image-native")
+
+// Load JNI from the read-only image. The worker's temporary volume may be noexec.
+val stageZstd by
+    tasks.registering(Sync::class) {
+        val runtime = configurations.runtimeClasspath.get()
+        from(provider { zipTree(runtime.single { it.name.startsWith("zstd-jni-") }) }) {
+            include("linux/amd64/libzstd-jni-*.so")
+            eachFile { path = "libzstd-jni.so" }
+            includeEmptyDirs = false
+        }
+        into(nativeDirectory)
+    }
+
 jib {
     from {
         image =
@@ -79,12 +93,21 @@ jib {
     to { image = ciImage.getOrElse("${project.name}:${project.version}") }
     container {
         mainClass = "com.acme.watchindex.application.ingestion.WorkerMain"
+        jvmFlags =
+            listOf(
+                "--enable-native-access=ALL-UNNAMED",
+                "-DZstdNativePath=/app/native/libzstd-jni.so",
+            )
         user = "10001:10001"
         workingDirectory = "/app"
         environment = mapOf("WATCH_INGESTION_BROWSER_COMMAND" to "/app/bin/watch-browser-fetch")
     }
     extraDirectories {
         paths {
+            path {
+                setFrom(nativeDirectory.get().asFile)
+                into = "/app/native"
+            }
             path {
                 setFrom(linuxHelper.get().asFile.parentFile)
                 into = "/app/bin"
@@ -95,13 +118,16 @@ jib {
     }
 }
 
-tasks.named("jibBuildTar") { dependsOn(linuxHelperBuild) }
+tasks.named("jibBuildTar") { dependsOn(linuxHelperBuild, stageZstd) }
 
-tasks.named("jib") { dependsOn(linuxHelperBuild) }
+tasks.named("jib") { dependsOn(linuxHelperBuild, stageZstd) }
 
-tasks.named("jibDockerBuild") { dependsOn(linuxHelperBuild) }
+tasks.named("jibDockerBuild") { dependsOn(linuxHelperBuild, stageZstd) }
 
-tasks.named("check") { dependsOn(browserFetcherTest) }
+tasks.named("check") {
+    dependsOn(browserFetcherTest, stageZstd)
+    doLast { check(nativeDirectory.get().file("libzstd-jni.so").asFile.isFile) }
+}
 
 tasks.named("bootJar") {
     dependsOn(browserFetcherBuild)
