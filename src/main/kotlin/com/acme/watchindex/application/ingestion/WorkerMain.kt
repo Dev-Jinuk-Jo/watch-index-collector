@@ -13,13 +13,6 @@ import tools.jackson.databind.ObjectMapper
 import tools.jackson.databind.json.JsonMapper
 import tools.jackson.module.kotlin.KotlinModule
 
-internal data class LegacyBody(
-    val id: String,
-    val version: Int,
-    val body: ByteArray,
-    val contentHash: String,
-)
-
 internal data class RemoteTask(
     val token: String,
     val url: String,
@@ -205,42 +198,6 @@ internal class WorkerApi(
         error(message = "Completion unavailable")
     }
 
-    fun repack(
-        limit: Int,
-    ) {
-        require(value = limit in 1..10000)
-        require(value = base.scheme == "http" && base.host == "127.0.0.1")
-        repeat(times = limit) {
-            val response = post(path = "storage/next", data = emptyMap<String, String>())
-            if (response.statusCode() == NO_CONTENT) return
-            check(value = response.statusCode() == OK) {
-                "Read failed HTTP ${response.statusCode()}"
-            }
-            val input = mapper.readValue(response.body(), LegacyBody::class.java)
-            val (info, stored) = BodyCodec.encode(raw = input.body)
-            check(value = info.contentHash == input.contentHash)
-            check(
-                value =
-                    BodyCodec.decode(stored = stored, info = info).contentEquals(other = input.body)
-            )
-            val result =
-                post(
-                    path = "storage/replace",
-                    data =
-                        mapOf(
-                            "id" to input.id,
-                            "version" to input.version,
-                            "body" to stored,
-                            "compression" to info,
-                        ),
-                )
-            check(value = result.statusCode() == NO_CONTENT) {
-                "Replace failed HTTP ${result.statusCode()}"
-            }
-            System.out.println("Repacked ${input.id} ${info.originalSize} -> ${info.storedSize}")
-        }
-    }
-
     private fun post(
         path: String,
         data: Any,
@@ -275,10 +232,6 @@ object WorkerMain {
                 mapper = mapper,
                 revision = env.getValue(key = "WATCH_COLLECTOR_REVISION"),
             )
-        env["WATCH_COLLECTOR_REPACK_LIMIT"]?.let {
-            api.repack(limit = it.toInt())
-            return
-        }
         val browser =
             BrowserIngestionTransport(
                 mapper = mapper,
