@@ -1,0 +1,35 @@
+[tools]
+java = "temurin-25.0.5.1+2.0.LTS"
+
+[tasks.dev]
+description = "수집 워커 실행"
+run = "bash scripts/run-logged.sh dev ./gradlew bootRun --args='--server.port=0'"
+
+[tasks.check]
+description = "포맷·정적 분석·테스트 전체 검증"
+run = "bash scripts/run-logged.sh check bash -c 'bash scripts/test-run-logged.sh && ./gradlew check --no-daemon'"
+
+[tasks.lint]
+description = "detekt 정적 분석"
+run = "bash scripts/run-logged.sh lint ./gradlew detekt"
+
+[tasks.test]
+description = "테스트 실행"
+run = "bash scripts/run-logged.sh test ./gradlew test"
+
+[tasks.build]
+description = "실행 JAR 생성"
+run = "bash scripts/run-logged.sh build ./gradlew bootJar"
+
+[tasks.format]
+description = "코드와 문서 포맷 적용 또는 검사"
+usage = 'flag "--check" help="파일을 수정하지 않고 포맷만 검사"'
+run = "bash scripts/run-logged.sh format bash -c 'set -e\nif [ \"${usage_check:-false}\" = \"true\" ]; then\n  ./gradlew checkFunctionSignatures spotlessCheck\nelse\n  ./gradlew checkFunctionSignatures --auto-correct\n  ./gradlew spotlessApply\nfi'"
+
+[tasks.probe]
+description = "공식 HTTPS 주소 한 건을 Go 전송기로 빈 폴더에 저장"
+usage = """
+arg "<url>"
+arg "<directory>"
+"""
+run = 'build/browser-fetch/watch-browser-fetch -url "$usage_url" -output-dir "$usage_directory"'

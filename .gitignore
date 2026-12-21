@@ -1,0 +1,50 @@
+# 빌드와 로컬 도구
+.gradle/
+.kotlin/
+build/
+out/
+.work/
+.run/
+*.class
+*.log
+
+# IntelliJ IDEA / Fleet / VS Code / Cursor / Windsurf / Zed
+.idea/
+*.iml
+*.ipr
+*.iws
+.fleet/
+.vscode/
+*.code-workspace
+.cursor/
+.windsurf/
+.zed/
+.history/
+
+# Eclipse / NetBeans / Sublime / Vim
+.classpath
+.project
+.settings/
+nbproject/private/
+*.sublime-workspace
+*.sublime-project
+*.swp
+*.swo
+*~
+
+# 운영체제, 비밀값, 로컬 DB
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.mv.db
+*.trace.db
+*.sqlite
+*.sqlite3
+
+.data/
+mise.browser-helper-build.toml
+mise.local.toml

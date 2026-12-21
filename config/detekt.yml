@@ -1,0 +1,13 @@
+complexity:
+  active: true
+  NamedArguments:
+    active: true
+    allowedArguments: 0
+    ignoreArgumentsMatchingNames: false
+
+style:
+  active: true
+  ForbiddenAnnotation:
+    active: true
+    annotations:
+      - org.springframework.web.bind.annotation.ModelAttribute

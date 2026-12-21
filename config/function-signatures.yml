@@ -1,0 +1,12 @@
+ktlint:
+  active: true
+  autoCorrect: true
+  FunctionSignature:
+    active: true
+    autoCorrect: true
+    forceMultilineWhenParameterCountGreaterOrEqualThan: 1
+    functionBodyExpressionWrapping: multiline
+    maxLineLength: 100
+  TrailingCommaOnDeclarationSite:
+    active: true
+    autoCorrect: true
