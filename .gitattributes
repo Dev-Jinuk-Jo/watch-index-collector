@@ -1,3 +1,6 @@
 * text=auto eol=lf
 *.bat text eol=crlf
 *.jar binary
+
+# Preserve the exact bytes of captured HTML used for replay.
+src/test/resources/ingestion/**/*.html -text

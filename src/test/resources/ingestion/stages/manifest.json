@@ -1,0 +1,122 @@
+[
+  {
+    "fixture": "tissot-list.html",
+    "url": "https://www.tissotwatches.com/en-us/collection.html",
+    "originalSha256": "0b22b718a4ea9b5f2a9418a9b47d5993008d18b74c88cc5cec56c745fe197102",
+    "retained": "title, h1, links and JSON-LD only"
+  },
+  {
+    "fixture": "tissot-detail.html",
+    "url": "https://www.tissotwatches.com/en-us/T1254171703100.html",
+    "originalSha256": "488b72a8b6b46961d127384169b3ae56c00a2f95b6bac244b8357aad571f0bd7",
+    "retained": "title, h1, links and JSON-LD only"
+  },
+  {
+    "fixture": "tissot-detail-technical.html",
+    "url": "https://www.tissotwatches.com/en-us/T1254171703100.html",
+    "originalSha256": "b7c5118fa21547fa10bed7e0440c1f3dbef07b486ad3af3d467ce49e7d33d862",
+    "retained": "main product wrapper, display reference, h1, JSON-LD, Watch technical data and Strap accordions"
+  },
+  {
+    "fixture": "rolex-list.html",
+    "url": "https://www.rolex.com/watches/air-king",
+    "originalSha256": "4adebbf44b166524e7f7a731bcb4a57023108ff1ad27c3cec3e473d4711911c9",
+    "retained": "watch anchors"
+  },
+  {
+    "fixture": "tudor-list.html",
+    "url": "https://www.tudorwatch.com/en/watches/black-bay",
+    "originalSha256": "9f66fce68f7520f5a45523157a347ba59a2152c76453f3d02c15af499d064060",
+    "retained": "watch anchors"
+  },
+  {
+    "fixture": "iwc-list.html",
+    "url": "https://www.iwc.com/ww-en/watches/pilot-watches",
+    "originalSha256": "f81e3db18c05b68ccec1f542f06c1c334bca19b3223af3cf826d0742fb18f36d",
+    "retained": "watch anchors and IWC grid URLs with model references"
+  },
+  {
+    "fixture": "iwc-detail.html",
+    "url": "https://www.iwc.com/ww-en/watches/pilot-watches/iw388121-pilots-watch-chronograph-41-mercedes-amg-petronas-formula-one-team",
+    "originalSha256": "2b221c9f46354bfbdd70acebaaf079c306bf7bb413cd8b6a2263d8a251a319cd",
+    "retained": "canonical, heading and specification rows"
+  },
+  {
+    "fixture": "rolex-detail.html",
+    "url": "https://www.rolex.com/watches/air-king/m126900-0001",
+    "originalSha256": "5fcf1b2679042d37950d828cb2b0ce2f3c5d561e5756032c6e3fe7cda4c1e33d",
+    "retained": "canonical and primary Product JSON-LD"
+  },
+  {
+    "fixture": "tudor-detail.html",
+    "url": "https://www.tudorwatch.com/en/watches/black-bay/m7941a1acnu-0001",
+    "originalSha256": "d7f028a3e454d208ff49cbe9243fa4337569e0048b898fc3374ad48f73e8604e",
+    "retained": "canonical and primary Product JSON-LD"
+  },
+  {
+    "fixture": "blancpain-list.html",
+    "url": "https://www.blancpain.com/en",
+    "originalSha256": "fd23a65f0af7ebfefe2d6cf6cfda67746491af21ff860d5e5261e4429c1d0984",
+    "retained": "watch and collection anchors"
+  },
+  {
+    "fixture": "cartier-list.html",
+    "url": "https://www.cartier.com/en-us/watches/collections/",
+    "originalSha256": "08c5604b04b08948d6d0013649e3aaf89900fda4ffe40353e65cb8753cc9383f",
+    "retained": "watch and collection anchors"
+  },
+  {
+    "fixture": "frederique-constant-list.html",
+    "url": "https://frederiqueconstant.com/?v=dcf0d7d2cd12",
+    "originalSha256": "bbf9b486641104449173ac4d672bb2a726d27e9095984f5561c9957f797ea984",
+    "retained": "watch and collection anchors"
+  },
+  {
+    "fixture": "blancpain-detail.html",
+    "url": "https://www.blancpain.com/en/villeret/carrousel-incline-66222s-0000-55b",
+    "originalSha256": "db251f61134e93a5d7bc80615021192d6ad5dd949bbe6479abf60df1c4b0ebb4",
+    "retained": "canonical, product JSON-LD and specification rows"
+  },
+  {
+    "fixture": "cartier-detail.html",
+    "url": "https://www.cartier.com/en-us/watches/collections/roadster/roadster-watch--CRWSRD0020.html",
+    "originalSha256": "9d1588d9ed96a6328887f9b7bbd1185ace979322e712c273ff649e566b4cdf85",
+    "retained": "canonical, product JSON-LD and specification rows"
+  },
+  {
+    "fixture": "frederique-constant-detail.html",
+    "url": "https://frederiqueconstant.com/watches/collection/unisex/unisex_classics/unisex_classics_carree-small-seconds/fc-235br2c6/?v=dcf0d7d2cd12",
+    "originalSha256": "9b71ba15aab20d661d5eec13e5ae6954f890d9268f8dd1a1daea5ca9393064c2",
+    "retained": "canonical, heading, SKU and attributes"
+  },
+  {
+    "fixture": "a-lange-detail.html",
+    "url": "https://www.alange-soehne.com/gb-en/timepieces/lange-1/lange-1/lange-1-in-750-pink-gold-191-032",
+    "originalSha256": "ffc1a3e840db0f92b306e27532dd3f1f64498a312ef249262bd85a79ce15ff78",
+    "retained": "canonical, product JSON-LD, displayed reference and technical details"
+  },
+  {
+    "fixture": "omega-kr-list.html",
+    "url": "https://www.omegawatches.co.kr/watches",
+    "originalSha256": "6c0d344934aa244ba4ae0274f5b4ae39e8aab50802ea5c929209fbaa7d6d8363",
+    "retained": "catalog links and flagship_url values from dehydratedState"
+  },
+  {
+    "fixture": "omega-kr-detail.html",
+    "url": "https://www.omegawatches.co.kr/watch-omega-seamaster-aqua-terra-shades-co-axial-master-chronometer-38-mm-22010382003003",
+    "originalSha256": "b8111c6ce2cc1ca66759b07cfbc2d8c29a09b9f351edd7ea8c1e0d823547a300",
+    "retained": "canonical, product JSON-LD and technical specification blocks"
+  },
+  {
+    "fixture": "patek-list.html",
+    "url": "https://www.patek.com/en/collection/grand-complications",
+    "originalSha256": "c4241f0e618fec30378f8e735361c0bfd631756accd4f5488de173f361509c1e",
+    "retained": "collection product links"
+  },
+  {
+    "fixture": "patek-detail.html",
+    "url": "https://www.patek.com/en/collection/grand-complications/5327g-001",
+    "originalSha256": "0a550f1ca2231a084f463fcbfe1227169ac07d8a64a57dedd53c1b52ea53b83b",
+    "retained": "canonical, product JSON-LD and technical specification blocks"
+  }
+]

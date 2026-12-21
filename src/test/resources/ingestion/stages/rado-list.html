@@ -1,0 +1,19 @@
+<div class="product-list transition-all duration-300 md:grid md:grid-cols-3 grid-flow-dense gap-4 md:gap-6 px-4 md:px-9"
+             :class="{
+                     'grid grid-cols-2': viewMode == 'grid',
+                     'flex flex-col': viewMode == 'list'
+                 }">
+            <template x-for="(hit, index) in $store.AlgoliaProductsList.hits">
+                <div class="grid-item  transition-all duration-300"
+                     :class="{'w-full': viewMode === 'list','!block': showAll, 'col-span-2': hit.type_id == 'banner'}">
+                    <template x-if="hit.type_id != 'banner'">
+                        
+    <a :title="hit.name"
+       :href="hit.url"
+       @click="$store.AlgoliaProductsList.onProductClick(hit)"
+       class="block w-full h-full md:max-w-lg mx-auto group/card relative border border-radoWarm-50">
+        </a>
+</template>
+</div>
+</template>
+</div>

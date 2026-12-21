@@ -1,0 +1,142 @@
+[
+  {
+    "index": 0,
+    "brand": "A. Lange & Söhne",
+    "url": "https://www.alange-soehne.com/gb-en/timepieces",
+    "sha256": "7e0cd6ca4adfb6fc08c154f69e45094299fefd70b4d26bfd6d22468dd9d00f09",
+    "fixture": "0.html"
+  },
+  {
+    "index": 1,
+    "brand": "Audemars Piguet",
+    "url": "https://www.audemarspiguet.com/en/collections",
+    "sha256": "300c860ebc72d32b2c2b916a19004ee61f84079b1291d8312cd59ad139b175f7",
+    "fixture": "1.html"
+  },
+  {
+    "index": 4,
+    "brand": "Breitling",
+    "url": "https://www.breitling.com/us-en/watches/",
+    "sha256": "a9820383b6fd80b40adba2eb7adabfe0cb71b7c1819b6c829d8d1cd6f6eed446",
+    "fixture": "4.html"
+  },
+  {
+    "index": 5,
+    "brand": "CAMPANOLA",
+    "url": "https://campanola.jp/collection/",
+    "sha256": "b7d026fcca0ecd403039b4d28f3dfe8485bbb6e87e4aea8ced24388c19238d07",
+    "fixture": "5.html"
+  },
+  {
+    "index": 8,
+    "brand": "Christopher Ward",
+    "url": "https://www.christopherward.com/int/watches",
+    "sha256": "c95900ba098dedff6a06129b779447a095005103a777d782adb789035b623416",
+    "fixture": "8.html"
+  },
+  {
+    "index": 9,
+    "brand": "Citizen",
+    "url": "https://citizen.jp/brand/index.html",
+    "sha256": "b3feefb7e9af51cdf902830980e4b169a80ac2c4a1b59d53eb73a8b93a5d62e7",
+    "fixture": "9.html"
+  },
+  {
+    "index": 10,
+    "brand": "Credor",
+    "url": "https://www.credor.com/lineup/all/",
+    "sha256": "5f57deae76e0961fa9f837faf5ad04c6a8bd63e324354917514a7c56a5f13478",
+    "fixture": "10.html"
+  },
+  {
+    "index": 15,
+    "brand": "Grand Seiko",
+    "url": "https://www.grand-seiko.com/jp-ja/collections",
+    "sha256": "6c7422ac6a82a35638f905b0a196c3a61491d18c2f1eef545acc282ffcaa127f",
+    "fixture": "15.html"
+  },
+  {
+    "index": 19,
+    "brand": "Jaeger-LeCoultre",
+    "url": "https://www.jaeger-lecoultre.com/us-en/watches",
+    "sha256": "3e3e557d2102a97899be1b3e90cccda02c4e5a30bd2009ee10fdc2b2b74f96c6",
+    "fixture": "19.html"
+  },
+  {
+    "index": 24,
+    "brand": "Orient",
+    "url": "https://orient-watch.com/en/orient/search/",
+    "sha256": "39198c380b59bb2976b1874f19db28c96963cff371e294f7808e03b11cbdcc09",
+    "fixture": "24.html"
+  },
+  {
+    "index": 25,
+    "brand": "Orient Star",
+    "url": "https://orient-watch.com/en/orientstar/search/",
+    "sha256": "cde0147d7705aee5b8d702d2a94baad0447caebdd44a71461287a6538317c5ce",
+    "fixture": "25.html"
+  },
+  {
+    "index": 26,
+    "brand": "Oris",
+    "url": "https://www.oris.ch/en-US/product/watch",
+    "sha256": "7da4c02195066295939b1af75ac79641762e7a40b04a057e848006bdd888228e",
+    "fixture": "26.html"
+  },
+  {
+    "index": 28,
+    "brand": "Patek Philippe",
+    "url": "https://www.patek.com/en/collection",
+    "sha256": "2fdc9aa7fdc23bb338d29893803021d344008b07fbb7f11c79bdbc2ecf0590f1",
+    "fixture": "28.html"
+  },
+  {
+    "index": 29,
+    "brand": "Piaget",
+    "url": "https://www.piaget.com/ww-en/watches",
+    "sha256": "88d9e1f17775bd615998bd910a0205e8616b5b343ae06d1d0072de0c56a35487",
+    "fixture": "29.html"
+  },
+  {
+    "index": 31,
+    "brand": "Richard Mille",
+    "url": "https://www.richardmille.com/collections",
+    "sha256": "830457b4411a3c758a836b5f0b6fd1043008703a0b8fcd4d59d66c3668c915f0",
+    "fixture": "31.html"
+  },
+  {
+    "index": 32,
+    "brand": "Roger Dubuis",
+    "url": "https://www.rogerdubuis.com/gb-en/collections",
+    "sha256": "4b2120f0793ae57387de77cb3b54a81d6d8d48c1673a61e486375e2c1be1b18f",
+    "fixture": "32.html"
+  },
+  {
+    "index": 34,
+    "brand": "Seiko",
+    "url": "https://www.seikowatches.com/jp-ja/products",
+    "sha256": "cbe94f1a7968251f801e01dbdf1cb36d6fa09b5733c784c8d7d69e0ac2eb01a9",
+    "fixture": "34.html"
+  },
+  {
+    "index": 36,
+    "brand": "Tissot",
+    "url": "https://www.tissotwatches.com/en-us/collection.html",
+    "sha256": "c20a9e1fcf2ab1a340e944ab1d3ea222196fef77952160b5599e9eb4bcf76176",
+    "fixture": "36.html"
+  },
+  {
+    "index": 40,
+    "brand": "NOMOS Glashütte",
+    "url": "https://nomos-glashuette.com/en/watches/families",
+    "sha256": "607958510dafeae99e458f603e8d9af534bd6ed85a2ba3d8315215b7102df34f",
+    "fixture": "40.html"
+  },
+  {
+    "index": 41,
+    "brand": "Junghans",
+    "url": "https://junghans.de/en/collections",
+    "sha256": "cf5c0d649a192d13b844e8c3afc0e70674e2ec6e338dd40e313ef592455cb367",
+    "fixture": "41.html"
+  }
+]
