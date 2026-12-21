@@ -1,5 +1,6 @@
 package com.acme.watchindex.ingestion
 
+import com.acme.watchindex.application.ingestion.BodyCodec
 import com.acme.watchindex.application.ingestion.CollectorRegistry
 import com.acme.watchindex.application.ingestion.FetchedDocument
 import com.acme.watchindex.application.ingestion.IngestionTransport
@@ -42,7 +43,11 @@ class WorkerApiTest {
                 stage = "LIST_DISCOVERY",
                 body = null,
             )
-        val fixture = ApiFixture(tasks = listOf(extractedTask, fetchedTask))
+        val (info, stored) = BodyCodec.encode(raw = requireNotNull(value = extractedTask.body))
+        val fixture =
+            ApiFixture(
+                tasks = listOf(extractedTask.copy(body = stored, compression = info), fetchedTask)
+            )
         val requestedUrls = mutableListOf<String>()
         val fetcher =
             object : IngestionTransport {
@@ -83,9 +88,25 @@ class WorkerApiTest {
             "SUCCEEDED",
             saved.path("page").path("payload").path("extractionStatus").asString(),
         )
+        assertEquals("ZSTD", fresh.path("document").path("compression").path("encoding").asString())
         assertEquals("fresh", fresh.path("token").asString())
         assertEquals(fetchedTask.url, fresh.path("document").path("url").asString())
         assertEquals(24, fresh.path("page").path("details").size())
+    }
+
+    @Test
+    fun `repack only touches storage and round trips legacy bytes`() {
+        val fixture = ApiFixture(tasks = emptyList())
+        fixture.use { it.api.repack(limit = 1, secret = "fixture-token") }
+        val stored = fixture.replacements.single()
+        assertEquals("fixture-id", stored.path("id").asString())
+        assertEquals(3, stored.path("version").asInt())
+        assertEquals("ZSTD", stored.at("/compression/encoding").asString())
+        assertEquals(
+            "dff86034beb114daeb39e60d317c981b5bc34f85969b4cb1026461dda2522043",
+            stored.at("/compression/contentHash").asString(),
+        )
+        assertTrue(fixture.registrations.isEmpty() && fixture.completions.isEmpty())
     }
 
     private fun task(
@@ -116,6 +137,7 @@ class WorkerApiTest {
 
     private inner class ApiFixture(tasks: List<RemoteTask>) : AutoCloseable {
         private val server = HttpServer.create(InetSocketAddress("127.0.0.1", 0), 0)
+        val replacements = ConcurrentLinkedQueue<JsonNode>()
         val registrations = ConcurrentLinkedQueue<JsonNode>()
         val completions = ConcurrentLinkedQueue<JsonNode>()
         val authorizations = ConcurrentLinkedQueue<String>()
@@ -125,6 +147,7 @@ class WorkerApiTest {
             server.createContext("/api/internal/ingestion/collectors/register") { exchange ->
                 exchange.use {
                     registrations.add(read(exchange = it))
+                    it.responseHeaders.set("X-Collector-Body-Encoding", "ZSTD")
                     it.sendResponseHeaders(204, -1)
                 }
             }
@@ -150,6 +173,30 @@ class WorkerApiTest {
                         if (completion.path("token").asString() == "fresh") 409 else 204,
                         -1,
                     )
+                }
+            }
+            server.createContext("/api/internal/ingestion/storage/next") { exchange ->
+                exchange.use {
+                    check(value = it.requestHeaders.getFirst("X-Repack-Token") == "fixture-token")
+                    val body =
+                        mapper.writeValueAsBytes(
+                            mapOf(
+                                "id" to "fixture-id",
+                                "version" to 3,
+                                "body" to "<html>saved</html>".toByteArray(),
+                                "contentHash" to
+                                    "dff86034beb114daeb39e60d317c981b5bc34f85969b4cb1026461dda2522043",
+                            )
+                        )
+                    it.sendResponseHeaders(200, body.size.toLong())
+                    it.responseBody.write(body)
+                }
+            }
+            server.createContext("/api/internal/ingestion/storage/replace") { exchange ->
+                exchange.use {
+                    check(value = it.requestHeaders.getFirst("X-Repack-Token") == "fixture-token")
+                    replacements.add(read(exchange = it))
+                    it.sendResponseHeaders(204, -1)
                 }
             }
             server.start()

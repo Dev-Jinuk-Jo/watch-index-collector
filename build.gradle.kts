@@ -123,6 +123,7 @@ dependencies {
     implementation(
         platform(org.springframework.boot.gradle.plugin.SpringBootPlugin.BOM_COORDINATES)
     )
+    implementation("com.github.luben:zstd-jni:1.5.7-6")
     implementation("org.jsoup:jsoup:1.24.1")
     implementation("org.jspecify:jspecify:1.0.0")
     implementation("tools.jackson.module:jackson-module-kotlin")

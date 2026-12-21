@@ -67,7 +67,7 @@ internal class HttpIngestionTransport constructor(private val browser: BrowserIn
     }
 
     companion object {
-        const val MAX_BYTES = 2 * 1024 * 1024
+        const val MAX_BYTES = 16 * 1024 * 1024
         private const val BROWSER_USER_AGENT =
             "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 " +
                 "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"

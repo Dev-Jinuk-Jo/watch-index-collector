@@ -31,6 +31,7 @@ class Backend(http.server.BaseHTTPRequestHandler):
         else:
             return self.send_error(404)
         self.send_response(204)
+        self.send_header("X-Collector-Body-Encoding", "ZSTD")
         self.end_headers()
 
 

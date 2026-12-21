@@ -18,7 +18,7 @@ import (
 )
 
 const (
-	maxBodyBytes   = 2 << 20
+	maxBodyBytes   = 16 << 20
 	maxHeaderBytes = 64 << 10
 )
 
@@ -169,7 +169,7 @@ func streamBody(out io.Writer, body io.Reader) *captureError {
 			return nil
 		}
 		if err == nil {
-			return &captureError{"BODY_TOO_LARGE", "Decoded response exceeded the 2 MiB body limit.", nil}
+			return &captureError{"BODY_TOO_LARGE", "Decoded response exceeded the 16 MiB body limit.", nil}
 		}
 	}
 	if isTimeout(err) {

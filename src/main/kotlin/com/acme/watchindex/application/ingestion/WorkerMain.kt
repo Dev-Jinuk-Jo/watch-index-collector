@@ -13,6 +13,13 @@ import tools.jackson.databind.ObjectMapper
 import tools.jackson.databind.json.JsonMapper
 import tools.jackson.module.kotlin.KotlinModule
 
+internal data class LegacyBody(
+    val id: String,
+    val version: Int,
+    val body: ByteArray,
+    val contentHash: String,
+)
+
 internal data class RemoteTask(
     val token: String,
     val url: String,
@@ -23,6 +30,7 @@ internal data class RemoteTask(
     val fetch: Boolean,
     val parse: Boolean,
     val body: ByteArray? = null,
+    val compression: BodyCompression? = null,
 )
 
 internal data class Completion(
@@ -40,28 +48,31 @@ internal class TaskExecutor(
     fun execute(
         task: RemoteTask,
     ): Completion {
-        var fetched: FetchedDocument? = null
+        var document: Map<String, Any?>? = null
         return try {
             val collector = registry.get(key = task.collectorKey)
             require(value = collector.definition.version == task.collectorVersion)
             val url = URI(task.url)
             collector.validate(url = url, config = task.config)
-            if (task.fetch) {
-                require(value = task.stage != "EXTRACT_ONLY" && task.body == null)
-                fetched = transport.fetch(url = url)
-            }
+            val fetched = if (task.fetch) fetch(task = task, url = url) else null
+            val failure = fetched?.let { IngestionPolicy.bodyFailure(body = it.body) }
+            document = fetched?.wire(failure = failure)
             val page =
-                if (task.parse && (fetched == null || fetched.hasExtractableHtml())) {
-                    collector.extract(
-                        url = url,
-                        body = requireNotNull(value = fetched?.body ?: task.body),
-                    )
+                if (task.parse && failure == null && fetched.isHtmlOrSaved()) {
+                    val raw =
+                        fetched?.body
+                            ?: BodyCodec.decode(
+                                stored = requireNotNull(value = task.body),
+                                info = task.compression,
+                            )
+                    collector.extract(url = url, body = raw)
                 } else null
-            Completion(token = task.token, document = fetched?.wire(), page = page, failure = null)
+            Completion(token = task.token, document = document, page = page, failure = null)
         } catch (error: Exception) {
             if (error is InterruptedException) throw error
             val code =
                 when (error) {
+                    is StoredBodyTooLarge -> "RESPONSE_TOO_LARGE"
                     is BrowserTransportException -> error.code.name
                     is java.net.http.HttpTimeoutException -> "REQUEST_TIMEOUT"
                     is java.io.IOException -> "IO_ERROR"
@@ -69,25 +80,41 @@ internal class TaskExecutor(
                 }
             Completion(
                 token = task.token,
-                document = fetched?.wire(),
+                document = document,
                 page = null,
                 failure = "[$code] ${error.javaClass.simpleName}",
             )
         }
     }
 
-    private fun FetchedDocument.hasExtractableHtml(): Boolean =
-        IngestionPolicy.htmlFailure(status = status, contentType = contentType) == null &&
-            IngestionPolicy.bodyFailure(body = body) == null
+    private fun fetch(
+        task: RemoteTask,
+        url: URI,
+    ): FetchedDocument {
+        require(
+            value = task.stage != "EXTRACT_ONLY" && task.body == null && task.compression == null
+        )
+        return transport.fetch(url = url)
+    }
 
-    private fun FetchedDocument.wire(): Map<String, Any?> =
-        mapOf(
+    private fun FetchedDocument?.isHtmlOrSaved(): Boolean =
+        this == null ||
+            IngestionPolicy.htmlFailure(status = status, contentType = contentType) == null
+
+    private fun FetchedDocument.wire(
+        failure: IngestionBodyFailure?,
+    ): Map<String, Any?> {
+        val (compression, stored) = BodyCodec.encode(raw = body)
+        return mapOf(
             "url" to url,
             "status" to status,
             "contentType" to contentType,
-            "body" to body,
+            "body" to stored,
+            "compression" to compression,
+            "bodyStatus" to (failure?.name ?: "OK"),
             "retryAfterSeconds" to retryAfterSeconds,
         )
+    }
 }
 
 internal class WorkerApi(
@@ -131,6 +158,11 @@ internal class WorkerApi(
                 path = "collectors/register",
                 data = mapOf("revision" to revision, "entries" to entries),
             )
+        check(
+            value = response.headers().firstValue("X-Collector-Body-Encoding").orElse("") == "ZSTD"
+        ) {
+            "Backend does not support ZSTD ingestion"
+        }
         check(value = response.statusCode() == NO_CONTENT) {
             "Registration failed HTTP ${response.statusCode()}"
         }
@@ -173,13 +205,54 @@ internal class WorkerApi(
         error(message = "Completion unavailable")
     }
 
+    fun repack(
+        limit: Int,
+        secret: String,
+    ) {
+        require(value = limit in 1..10000 && secret.isNotBlank())
+        repeat(times = limit) {
+            val response =
+                post(path = "storage/next", data = emptyMap<String, String>(), secret = secret)
+            if (response.statusCode() == NO_CONTENT) return
+            check(value = response.statusCode() == OK) {
+                "Read failed HTTP ${response.statusCode()}"
+            }
+            val input = mapper.readValue(response.body(), LegacyBody::class.java)
+            val (info, stored) = BodyCodec.encode(raw = input.body)
+            check(value = info.contentHash == input.contentHash)
+            check(
+                value =
+                    BodyCodec.decode(stored = stored, info = info).contentEquals(other = input.body)
+            )
+            val result =
+                post(
+                    path = "storage/replace",
+                    secret = secret,
+                    data =
+                        mapOf(
+                            "id" to input.id,
+                            "version" to input.version,
+                            "body" to stored,
+                            "compression" to info,
+                        ),
+                )
+            check(value = result.statusCode() == NO_CONTENT) {
+                "Replace failed HTTP ${result.statusCode()}"
+            }
+            System.out.println("Repacked ${input.id} ${info.originalSize} -> ${info.storedSize}")
+        }
+    }
+
     private fun post(
         path: String,
         data: Any,
+        secret: String? = null,
     ): HttpResponse<ByteArray> {
         val request =
             HttpRequest.newBuilder(base.resolve("/api/internal/ingestion/$path"))
+                .apply { if (secret != null) header("X-Repack-Token", secret) }
                 .header("X-Collector-Revision", revision)
+                .header("X-Collector-Body-Encoding", "ZSTD")
                 .header("Content-Type", "application/json")
                 .timeout(if (path == "tasks/claim") CLAIM_TIMEOUT else REQUEST_TIMEOUT)
                 .POST(HttpRequest.BodyPublishers.ofByteArray(mapper.writeValueAsBytes(data)))
@@ -194,6 +267,10 @@ object WorkerMain {
         args: Array<String>,
     ) {
         val mapper = JsonMapper.builder().addModule(KotlinModule.Builder().build()).build()
+        // Load the platform JNI library before accepting leases, including in the CI smoke test.
+        val probe = "watch-index".toByteArray()
+        val (info, frame) = BodyCodec.encode(raw = probe)
+        check(value = BodyCodec.decode(stored = frame, info = info).contentEquals(other = probe))
         val registry = CollectorRegistry.standard(mapper = mapper)
         val env = System.getenv()
         val api =
@@ -202,6 +279,13 @@ object WorkerMain {
                 mapper = mapper,
                 revision = env.getValue(key = "WATCH_COLLECTOR_REVISION"),
             )
+        env["WATCH_COLLECTOR_REPACK_LIMIT"]?.let {
+            api.repack(
+                limit = it.toInt(),
+                secret = env.getValue(key = "WATCH_INGESTION_REPACK_TOKEN"),
+            )
+            return
+        }
         val browser =
             BrowserIngestionTransport(
                 mapper = mapper,
