@@ -95,9 +95,17 @@ class WorkerApiTest {
     }
 
     @Test
+    fun `repack refuses remote backend before sending any request`() {
+        val api = WorkerApi(base = URI("https://example.invalid"), mapper = mapper, revision = "1")
+        org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException::class.java) {
+            api.repack(limit = 1)
+        }
+    }
+
+    @Test
     fun `repack only touches storage and round trips legacy bytes`() {
         val fixture = ApiFixture(tasks = emptyList())
-        fixture.use { it.api.repack(limit = 1, secret = "fixture-token") }
+        fixture.use { it.api.repack(limit = 1) }
         val stored = fixture.replacements.single()
         assertEquals("fixture-id", stored.path("id").asString())
         assertEquals(3, stored.path("version").asInt())
@@ -177,7 +185,7 @@ class WorkerApiTest {
             }
             server.createContext("/api/internal/ingestion/storage/next") { exchange ->
                 exchange.use {
-                    check(value = it.requestHeaders.getFirst("X-Repack-Token") == "fixture-token")
+                    check(value = it.requestHeaders.getFirst("X-Repack-Token") == null)
                     val body =
                         mapper.writeValueAsBytes(
                             mapOf(
@@ -194,7 +202,7 @@ class WorkerApiTest {
             }
             server.createContext("/api/internal/ingestion/storage/replace") { exchange ->
                 exchange.use {
-                    check(value = it.requestHeaders.getFirst("X-Repack-Token") == "fixture-token")
+                    check(value = it.requestHeaders.getFirst("X-Repack-Token") == null)
                     replacements.add(read(exchange = it))
                     it.sendResponseHeaders(204, -1)
                 }

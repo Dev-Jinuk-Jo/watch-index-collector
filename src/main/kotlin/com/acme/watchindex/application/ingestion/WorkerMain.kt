@@ -207,12 +207,11 @@ internal class WorkerApi(
 
     fun repack(
         limit: Int,
-        secret: String,
     ) {
-        require(value = limit in 1..10000 && secret.isNotBlank())
+        require(value = limit in 1..10000)
+        require(value = base.scheme == "http" && base.host == "127.0.0.1")
         repeat(times = limit) {
-            val response =
-                post(path = "storage/next", data = emptyMap<String, String>(), secret = secret)
+            val response = post(path = "storage/next", data = emptyMap<String, String>())
             if (response.statusCode() == NO_CONTENT) return
             check(value = response.statusCode() == OK) {
                 "Read failed HTTP ${response.statusCode()}"
@@ -227,7 +226,6 @@ internal class WorkerApi(
             val result =
                 post(
                     path = "storage/replace",
-                    secret = secret,
                     data =
                         mapOf(
                             "id" to input.id,
@@ -246,11 +244,9 @@ internal class WorkerApi(
     private fun post(
         path: String,
         data: Any,
-        secret: String? = null,
     ): HttpResponse<ByteArray> {
         val request =
             HttpRequest.newBuilder(base.resolve("/api/internal/ingestion/$path"))
-                .apply { if (secret != null) header("X-Repack-Token", secret) }
                 .header("X-Collector-Revision", revision)
                 .header("X-Collector-Body-Encoding", "ZSTD")
                 .header("Content-Type", "application/json")
@@ -280,10 +276,7 @@ object WorkerMain {
                 revision = env.getValue(key = "WATCH_COLLECTOR_REVISION"),
             )
         env["WATCH_COLLECTOR_REPACK_LIMIT"]?.let {
-            api.repack(
-                limit = it.toInt(),
-                secret = env.getValue(key = "WATCH_INGESTION_REPACK_TOKEN"),
-            )
+            api.repack(limit = it.toInt())
             return
         }
         val browser =
