@@ -17,6 +17,31 @@ class ReferenceCatalogTest {
         )
 
     @Test
+    fun `Rolex prioritizes Air King and skips oversized collections without losing variants`() {
+        val source = registry.get(key = "rolex.official")
+        val start = "https://www.rolex.com/watches"
+        val body =
+            """
+            <a href="/watches/datejust"></a>
+            <a href="/watches/land-dweller"></a>
+            <a href="/watches/day-date"></a>
+            <a href="/watches/sky-dweller"></a>
+            <a href="/watches/air-king"></a>
+            <a href="/watches/air-king"></a>
+            <a href="/watches/datejust/m126234-0001"></a>
+            <a href="https://example.org/watches/air-king"></a>
+            <a href="/watches"></a>
+            """
+                .toByteArray()
+        val page = source.extract(url = URI(start), body = body)
+        assertEquals(listOf("$start/air-king", "$start/sky-dweller"), page.links)
+        assertEquals(page.links, page.payload["links"])
+        assertEquals("$start/datejust/m126234-0001", page.details.single().url)
+        val empty = source.extract(url = URI(start), body = byteArrayOf())
+        assertTrue(empty.links.isEmpty() && empty.details.isEmpty())
+    }
+
+    @Test
     fun `Air King links to the exact Rolex variant`() {
         verify(
             brand = "rolex",

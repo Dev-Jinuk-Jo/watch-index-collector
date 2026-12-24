@@ -4,6 +4,10 @@ import java.net.URI
 import org.jsoup.nodes.Document
 
 internal object OfficialAnchorCatalogEvidence {
+    // INGESTION-016: keep direct model links usable while skipping oversized collection pages.
+    private val oversizedRolexListings =
+        setOf("/watches/datejust", "/watches/land-dweller", "/watches/day-date")
+
     fun extract(
         document: Document,
         url: URI,
@@ -28,8 +32,14 @@ internal object OfficialAnchorCatalogEvidence {
                 }
                 .filter { it != url.toString() }
                 .distinct()
-        val (details, continuation) =
+        val (details, listings) =
             links.partition { isCandidatePath(rule = rule, path = URI(it).path) }
+        val continuation =
+            if (rule.key == ROLEX_COLLECTOR_KEY) {
+                listings
+                    .filterNot { URI(it).path in oversizedRolexListings }
+                    .sortedByDescending { URI(it).path == "/watches/air-king" }
+            } else listings
         return ExtractedPage(
             links = continuation,
             details = details.map { DetailAddress(url = it, collectorKey = detailCollectorKey) },

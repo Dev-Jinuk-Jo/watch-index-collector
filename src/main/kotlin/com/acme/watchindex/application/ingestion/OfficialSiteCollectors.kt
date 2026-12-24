@@ -46,7 +46,8 @@ internal class OfficialSiteCollector(
         CollectorDefinition(
             key = rule.key,
             version =
-                if (
+                if (rule.key == ROLEX_COLLECTOR_KEY) "2.2.0"
+                else if (
                     OfficialListingEvidence.supports(key = rule.key) ||
                         rule.key in ANCHOR_CATALOG_KEYS ||
                         rule.key in
@@ -1354,10 +1355,11 @@ private const val BREGUET_COLLECTOR_KEY = "breguet.official"
 private const val PANERAI_COLLECTOR_KEY = "panerai.official"
 private const val IWC_COLLECTOR_KEY = "iwc.official"
 internal const val FREDERIQUE_CONSTANT_KEY = "frederique-constant.official"
+internal const val ROLEX_COLLECTOR_KEY = "rolex.official"
 private val REFERENCE_KEYS =
     setOf(
         LANGE_COLLECTOR_KEY,
-        "rolex.official",
+        ROLEX_COLLECTOR_KEY,
         "tudor.official",
         "blancpain.official",
         "cartier.official",
