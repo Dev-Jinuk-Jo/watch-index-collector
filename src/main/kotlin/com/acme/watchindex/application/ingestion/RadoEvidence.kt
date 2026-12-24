@@ -85,7 +85,7 @@ internal object RadoDetailEvidence {
         document: Document,
         url: URI,
     ): Map<String, String> {
-        val heading = document.select(".product-info-main h1").singleOrNull()
+        val heading = document.select(".product-info-main h1:has(> span.sr-only)").singleOrNull()
         val reference = heading?.children()?.singleOrNull { it.hasClass("sr-only") }
         val name = heading?.children()?.firstOrNull()
         if (name == null || reference == null || name == reference) return emptyMap()

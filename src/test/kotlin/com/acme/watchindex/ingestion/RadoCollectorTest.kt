@@ -53,7 +53,7 @@ class RadoCollectorTest {
     @Test
     fun `canonical product retains explicit reference and raw specification and gallery evidence`() {
         val page = detail.extract(url = detailUrl, body = fixture(name = "detail").toByteArray())
-        assertEquals("2.1.0", detail.definition.version)
+        assertEquals("2.2.0", detail.definition.version)
         assertEquals("SUCCEEDED", page.payload["extractionStatus"])
         assertEquals("R32505313", page.payload["displayReference"])
         val values = page.payload["specificationEvidence"] as List<*>
@@ -78,6 +78,19 @@ class RadoCollectorTest {
                 .replace(oldValue = ">R32505313</span>", newValue = ">R32505314</span>")
         val page = detail.extract(url = detailUrl, body = html.toByteArray())
         assertEquals("MISSING_REQUIRED_FIELDS", page.payload["extractionStatus"])
+        assertFalse(page.payload.containsKey(key = "displayReference"))
+    }
+
+    @Test
+    fun `conflicting product headings cannot identify the watch`() {
+        val html =
+            fixture(name = "detail")
+                .replace(
+                    oldValue = "</h1>",
+                    newValue =
+                        """</h1><h1><span>Other</span><span class="sr-only">R32505314</span></h1>""",
+                )
+        val page = detail.extract(url = detailUrl, body = html.toByteArray())
         assertFalse(page.payload.containsKey(key = "displayReference"))
     }
 

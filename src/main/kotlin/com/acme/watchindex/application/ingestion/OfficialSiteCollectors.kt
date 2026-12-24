@@ -691,7 +691,8 @@ internal class OfficialDetailCollector(
         CollectorDefinition(
             key = "${rule.key}.detail",
             version =
-                if (
+                if (rule.key == RADO_COLLECTOR_KEY) "2.2.0"
+                else if (
                     rule.key in ANCHOR_CATALOG_KEYS ||
                         rule.key in
                             setOf(
@@ -718,7 +719,6 @@ internal class OfficialDetailCollector(
                                 ORIENT_STAR_COLLECTOR_KEY,
                                 OMEGA_COLLECTOR_KEY,
                                 OMEGA_KR_KEY,
-                                RADO_COLLECTOR_KEY,
                                 VACHERON_CONSTANTIN_COLLECTOR_KEY,
                                 CREDOR_COLLECTOR_KEY,
                                 ORIS_COLLECTOR_KEY,
