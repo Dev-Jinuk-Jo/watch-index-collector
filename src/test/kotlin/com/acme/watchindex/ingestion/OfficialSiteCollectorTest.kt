@@ -72,8 +72,8 @@ class OfficialSiteCollectorTest {
     @Test
     fun `브랜드별 경로 정의가 중복되지 않고 외부 요청 없이 저장 HTML을 재생한다`() {
         val collectors = OfficialSiteCollectors(mapper = mapper).collectors()
-        assertEquals(84, collectors.size)
-        assertEquals(84, collectors.map { it.definition.key }.toSet().size)
+        assertEquals(232, collectors.size)
+        assertEquals(232, collectors.map { it.definition.key }.toSet().size)
         val manifest =
             mapper.readTree(
                 requireNotNull(

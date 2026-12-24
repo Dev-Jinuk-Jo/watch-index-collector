@@ -282,7 +282,9 @@
       "/en-us/(?:(?:watch-)?omega-[a-z0-9-]+-[a-z0-9]{10,16}|[0-9]{3}[a-z0-9]{9}-[0-9]{3}[a-z0-9]{9})"
     ],
     "queryPattern": null,
-    "candidatePathPatterns": ["/en-us/(?:(?:watch-)?omega-[a-z0-9-]+-[a-z0-9]{10,16}|[0-9]{3}[a-z0-9]{9}-[0-9]{3}[a-z0-9]{9})"]
+    "candidatePathPatterns": [
+      "/en-us/(?:(?:watch-)?omega-[a-z0-9-]+-[a-z0-9]{10,16}|[0-9]{3}[a-z0-9]{9}-[0-9]{3}[a-z0-9]{9})"
+    ]
   },
   {
     "key": "orient.official",
@@ -592,6 +594,1051 @@
     "queryPattern": null,
     "candidatePathPatterns": [
       "/(?:(?:watch-)?omega-[a-z0-9-]+-[a-z0-9]{10,16}|[0-9]{3}[a-z0-9]{9}-[0-9]{3}[a-z0-9]{9})"
+    ]
+  },
+  {
+    "key": "alpina.official",
+    "name": "Alpina",
+    "startUrl": "https://alpinawatches.com/collections/all-watches",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/collections/all-watches",
+      "/products/[A-Za-z0-9_®™-]+"
+    ],
+    "queryPattern": "page=[1-9][0-9]*",
+    "candidatePathPatterns": [
+      "/products/[A-Za-z0-9_®™-]+"
+    ]
+  },
+  {
+    "key": "bremont.official",
+    "name": "Bremont",
+    "startUrl": "https://www.bremont.com/collections/all-watches",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/collections/all-watches",
+      "/products/[A-Za-z0-9_®™-]+"
+    ],
+    "queryPattern": "page=[1-9][0-9]*",
+    "candidatePathPatterns": [
+      "/products/[A-Za-z0-9_®™-]+"
+    ]
+  },
+  {
+    "key": "daniel-wellington.official",
+    "name": "Daniel Wellington",
+    "startUrl": "https://www.danielwellington.com/collections/watches",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/collections/watches",
+      "/products/[A-Za-z0-9_®™-]+"
+    ],
+    "queryPattern": "page=[1-9][0-9]*",
+    "candidatePathPatterns": [
+      "/products/[A-Za-z0-9_®™-]+"
+    ]
+  },
+  {
+    "key": "fortis.official",
+    "name": "Fortis",
+    "startUrl": "https://www.fortis-swiss.com/collections/all-watches",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/collections/all-watches",
+      "/products/[A-Za-z0-9_®™-]+"
+    ],
+    "queryPattern": "variant=[1-9][0-9]*",
+    "candidatePathPatterns": [
+      "/products/[A-Za-z0-9_®™-]+"
+    ]
+  },
+  {
+    "key": "ingersoll.official",
+    "name": "Ingersoll",
+    "startUrl": "https://ingersoll1892.com/collections/new-in",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/collections/new-in",
+      "/collections/new-in/products/[A-Za-z0-9_®™-]+"
+    ],
+    "queryPattern": "page=[1-9][0-9]*",
+    "candidatePathPatterns": [
+      "/collections/new-in/products/[A-Za-z0-9_®™-]+"
+    ]
+  },
+  {
+    "key": "luminox.official",
+    "name": "Luminox",
+    "startUrl": "https://luminox.com/collections/all-watches",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/collections/all-watches",
+      "/products/[A-Za-z0-9_®™-]+"
+    ],
+    "queryPattern": "page=[1-9][0-9]*",
+    "candidatePathPatterns": [
+      "/products/[A-Za-z0-9_®™-]+"
+    ]
+  },
+  {
+    "key": "marathon.official",
+    "name": "Marathon",
+    "startUrl": "https://www.marathonwatch.com/collections/watches",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/collections/watches",
+      "/collections/watches/products/[A-Za-z0-9_®™-]+"
+    ],
+    "queryPattern": "page=[1-9][0-9]*",
+    "candidatePathPatterns": [
+      "/collections/watches/products/[A-Za-z0-9_®™-]+"
+    ]
+  },
+  {
+    "key": "mondaine.official",
+    "name": "Mondaine",
+    "startUrl": "https://mondaine.com/collections/explore-all-watches",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/collections/explore-all-watches",
+      "/products/[A-Za-z0-9_®™-]+"
+    ],
+    "queryPattern": "page=[1-9][0-9]*",
+    "candidatePathPatterns": [
+      "/products/[A-Za-z0-9_®™-]+"
+    ]
+  },
+  {
+    "key": "nixon.official",
+    "name": "Nixon",
+    "startUrl": "https://www.nixon.com/collections/all-watches",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/collections/all-watches",
+      "/products/[A-Za-z0-9_®™-]+"
+    ],
+    "queryPattern": "page=[1-9][0-9]*",
+    "candidatePathPatterns": [
+      "/products/[A-Za-z0-9_®™-]+"
+    ]
+  },
+  {
+    "key": "sea-gull.official",
+    "name": "Sea-Gull",
+    "startUrl": "https://en.seagullwatch.com/collections/all-watches",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/collections/all-watches",
+      "/products/[A-Za-z0-9_®™-]+"
+    ],
+    "queryPattern": "page=[1-9][0-9]*",
+    "candidatePathPatterns": [
+      "/products/[A-Za-z0-9_®™-]+"
+    ]
+  },
+  {
+    "key": "timex.official",
+    "name": "Timex",
+    "startUrl": "https://timex.com/collections/mens-watches",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/collections/mens-watches",
+      "/collections/womens-watches",
+      "/collections/kids-watches",
+      "/products/[A-Za-z0-9_®™-]+"
+    ],
+    "queryPattern": "page=[1-9][0-9]*",
+    "candidatePathPatterns": [
+      "/products/[A-Za-z0-9_®™-]+"
+    ]
+  },
+  {
+    "key": "yema.official",
+    "name": "Yema",
+    "startUrl": "https://yema.com/collections/watches",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/collections/watches",
+      "/products/[A-Za-z0-9_®™-]+"
+    ],
+    "queryPattern": "page=[1-9][0-9]*",
+    "candidatePathPatterns": [
+      "/products/[A-Za-z0-9_®™-]+"
+    ]
+  },
+  {
+    "key": "bell-and-ross.official",
+    "name": "Bell & Ross",
+    "startUrl": "https://bellross.com/collections/toutes-nos-montres",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/collections/toutes-nos-montres",
+      "/collections/toutes-nos-montres/products/br-[A-Za-z0-9_-]+"
+    ],
+    "queryPattern": "page=[1-9][0-9]*",
+    "candidatePathPatterns": [
+      "/collections/toutes-nos-montres/products/br-[A-Za-z0-9_-]+"
+    ]
+  },
+  {
+    "key": "vulcain.official",
+    "name": "Vulcain",
+    "startUrl": "https://vulcain.ch/collections/all",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/collections/all",
+      "/products/(?:vulcain-salute|cricket|nautical|skindiver|grand-prix|monopusher|chrono)-[A-Za-z0-9_-]+"
+    ],
+    "queryPattern": "page=[1-9][0-9]*",
+    "candidatePathPatterns": [
+      "/products/(?:vulcain-salute|cricket|nautical|skindiver|grand-prix|monopusher|chrono)-[A-Za-z0-9_-]+"
+    ]
+  },
+  {
+    "key": "graham.official",
+    "name": "Graham",
+    "startUrl": "https://graham1695.com/collections/all",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/collections/all",
+      "/collections/[a-z0-9-]+/products/(?:chronofighter|swordfish|silverstone|fortress)-[A-Za-z0-9_-]+"
+    ],
+    "queryPattern": "page=[1-9][0-9]*",
+    "candidatePathPatterns": [
+      "/collections/[a-z0-9-]+/products/(?:chronofighter|swordfish|silverstone|fortress)-[A-Za-z0-9_-]+"
+    ]
+  },
+  {
+    "key": "glycine.official",
+    "name": "Glycine",
+    "startUrl": "https://www.glycinewatches.com/collections/all",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/collections/all",
+      "/products/glycine-gl[A-Za-z0-9_-]+"
+    ],
+    "queryPattern": "page=[1-9][0-9]*",
+    "candidatePathPatterns": [
+      "/products/glycine-gl[A-Za-z0-9_-]+"
+    ]
+  },
+  {
+    "key": "cwc.official",
+    "name": "CWC",
+    "startUrl": "https://www.cwcwatch.com/collections/all",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/collections/all",
+      "/products/(?!.*(?:strap|upgrade|watch-roll|pocket|clock|repair|tool|buckle|spring-bar))(?=.*(?:watch|diver|chrono|automatic|quartz|pilot|navigator|gs2000))[A-Za-z0-9_-]+"
+    ],
+    "queryPattern": "page=[1-9][0-9]*",
+    "candidatePathPatterns": [
+      "/products/(?!.*(?:strap|upgrade|watch-roll|pocket|clock|repair|tool|buckle|spring-bar))(?=.*(?:watch|diver|chrono|automatic|quartz|pilot|navigator|gs2000))[A-Za-z0-9_-]+"
+    ]
+  },
+  {
+    "key": "aristo.official",
+    "name": "Aristo",
+    "startUrl": "https://aristo-watch.de/collections/all",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/collections/all",
+      "/products/aristo-(?!.*(?:buch|book|unbranded|taschenuhr))[A-Za-z0-9_-]+"
+    ],
+    "queryPattern": "page=[1-9][0-9]*",
+    "candidatePathPatterns": [
+      "/products/aristo-(?!.*(?:buch|book|unbranded|taschenuhr))[A-Za-z0-9_-]+"
+    ]
+  },
+  {
+    "key": "stuhrling-original.official",
+    "name": "Stührling Original",
+    "startUrl": "https://stuhrling.com/collections/all-products",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/collections/all-products",
+      "/products/(?!.*(?:alexander|strap|band-|accessor))[A-Za-z0-9_-]+"
+    ],
+    "queryPattern": "page=[1-9][0-9]*",
+    "candidatePathPatterns": [
+      "/products/(?!.*(?:alexander|strap|band-|accessor))[A-Za-z0-9_-]+"
+    ]
+  },
+  {
+    "key": "mathey-tissot.official",
+    "name": "Mathey-Tissot",
+    "startUrl": "https://matheytissot.com/collections/all",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/collections/all",
+      "/products/(?!.*(?:pocket|strap|clock))[A-Za-z0-9_-]+"
+    ],
+    "queryPattern": "page=[1-9][0-9]*",
+    "candidatePathPatterns": [
+      "/products/(?!.*(?:pocket|strap|clock))[A-Za-z0-9_-]+"
+    ]
+  },
+  {
+    "key": "bulova.official",
+    "name": "Bulova",
+    "startUrl": "https://www.bulova.com/us/en/collection/mens-watches",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/us/en/collection/mens-watches",
+      "/us/en/product/[A-Z0-9]+"
+    ],
+    "queryPattern": "(?!)",
+    "candidatePathPatterns": [
+      "/us/en/product/[A-Z0-9]+"
+    ]
+  },
+  {
+    "key": "certina.official",
+    "name": "Certina",
+    "startUrl": "https://www.certina.com/en/watch/all-watches",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/en/watch/all-watches",
+      "/en/watch/[a-z0-9-]+/c[0-9]{13}"
+    ],
+    "queryPattern": "page=[1-9][0-9]*",
+    "candidatePathPatterns": [
+      "/en/watch/[a-z0-9-]+/c[0-9]{13}"
+    ]
+  },
+  {
+    "key": "union-glashutte.official",
+    "name": "Union Glashütte",
+    "startUrl": "https://www.union-glashuette.com/en_int/WATCHES.html",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/en_int/WATCHES[.]html",
+      "/en_int/d[0-9]{13}[.]html"
+    ],
+    "queryPattern": "(?!)",
+    "candidatePathPatterns": [
+      "/en_int/d[0-9]{13}[.]html"
+    ]
+  },
+  {
+    "key": "baume-mercier.official",
+    "name": "Baume & Mercier",
+    "startUrl": "https://www.baume-et-mercier.com/us/en/watches/all-watches.html",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/us/en/watches/all-watches[.]html",
+      "/us/en/collections/[a-z0-9-]+/watch-[a-z0-9-]+[.]html"
+    ],
+    "queryPattern": "(?!)",
+    "candidatePathPatterns": [
+      "/us/en/collections/[a-z0-9-]+/watch-[a-z0-9-]+[.]html"
+    ]
+  },
+  {
+    "key": "chopard.official",
+    "name": "Chopard",
+    "startUrl": "https://www.chopard.com/en-intl/watches",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/en-intl/watches",
+      "/en-intl/watch/[0-9A-Z]{6}-[0-9A-Z]{4}[.]html"
+    ],
+    "queryPattern": "start=[1-9][0-9]*&sz=32",
+    "candidatePathPatterns": [
+      "/en-intl/watch/[0-9A-Z]{6}-[0-9A-Z]{4}[.]html"
+    ]
+  },
+  {
+    "key": "ming.official",
+    "name": "Ming",
+    "startUrl": "https://www.ming.watch/collections",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/collections",
+      "/featured-product/ming-[a-z0-9-]+"
+    ],
+    "queryPattern": "(?!)",
+    "candidatePathPatterns": [
+      "/featured-product/ming-[a-z0-9-]+"
+    ]
+  },
+  {
+    "key": "muhle-glashutte.official",
+    "name": "Mühle-Glashütte",
+    "startUrl": "https://www.muehle-glashuette.de/en/wristwatches/",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/en/wristwatches/",
+      "/en/watch/[a-z0-9-]+/"
+    ],
+    "queryPattern": "(?!)",
+    "candidatePathPatterns": [
+      "/en/watch/[a-z0-9-]+/"
+    ]
+  },
+  {
+    "key": "skagen.official",
+    "name": "Skagen",
+    "startUrl": "https://www.skagen.com/en-us/watches/",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/en-us/watches/",
+      "/en-us/products/[a-z0-9-]+/SKW[0-9A-Z]+[.]html"
+    ],
+    "queryPattern": "(?!)",
+    "candidatePathPatterns": [
+      "/en-us/products/[a-z0-9-]+/SKW[0-9A-Z]+[.]html"
+    ]
+  },
+  {
+    "key": "hermes.official",
+    "name": "Hermès",
+    "startUrl": "https://www.hermes.com/us/en/category/watches/",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/us/en/category/watches/",
+      "/us/en/product/[a-z0-9-]+-watch-[a-z0-9-]+-W[A-Z0-9]+/"
+    ],
+    "queryPattern": "(?!)",
+    "candidatePathPatterns": [
+      "/us/en/product/[a-z0-9-]+-watch-[a-z0-9-]+-W[A-Z0-9]+/"
+    ]
+  },
+  {
+    "key": "wenger.official",
+    "name": "Wenger",
+    "startUrl": "https://wenger.ch/de/uhren/",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/de/uhren/",
+      "/de/p/[a-z0-9-]*uhr[a-z0-9-]*/"
+    ],
+    "queryPattern": "(?!)",
+    "candidatePathPatterns": [
+      "/de/p/[a-z0-9-]*uhr[a-z0-9-]*/"
+    ]
+  },
+  {
+    "key": "chronoswiss.official",
+    "name": "Chronoswiss",
+    "startUrl": "https://chronoswiss.com/en/us/products",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/en/us/products",
+      "/en/us/[a-z0-9-]+-CH-[A-Za-z0-9.-]+"
+    ],
+    "queryPattern": "(?!)",
+    "candidatePathPatterns": [
+      "/en/us/[a-z0-9-]+-CH-[A-Za-z0-9.-]+"
+    ]
+  },
+  {
+    "key": "emporio-armani.official",
+    "name": "Emporio Armani",
+    "startUrl": "https://www.armani.com/en-us/emporio-armani/man/accessories/watches/",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/en-us/emporio-armani/man/accessories/watches/",
+      "/en-us/emporio-armani/[a-z0-9-]+-watch-cod-AR[0-9]+-[A-Z0-9-]+/"
+    ],
+    "queryPattern": "(?!)",
+    "candidatePathPatterns": [
+      "/en-us/emporio-armani/[a-z0-9-]+-watch-cod-AR[0-9]+-[A-Z0-9-]+/"
+    ]
+  },
+  {
+    "key": "gucci.official",
+    "name": "Gucci",
+    "startUrl": "https://www.gucci.com/us/en/ca/jewelry-watches/watches-c-jewelry-watches-watches",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/us/en/ca/jewelry-watches/watches-c-jewelry-watches-watches",
+      "/us/en/pr/jewelry-watches/watches/[a-z-]+/[a-z0-9-]+-watch-[a-z0-9-]+-p-[A-Z0-9]+"
+    ],
+    "queryPattern": "(?!)",
+    "candidatePathPatterns": [
+      "/us/en/pr/jewelry-watches/watches/[a-z-]+/[a-z0-9-]+-watch-[a-z0-9-]+-p-[A-Z0-9]+"
+    ]
+  },
+  {
+    "key": "squale.official",
+    "name": "Squale",
+    "startUrl": "https://www.squale.ch/en/squale-watches",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/en/squale-watches",
+      "/en/(?:1521|2001|1545|SUB|Matic|Super|Master|Ocean|T-183)[A-Za-z0-9-]*-[A-Za-z0-9-]+"
+    ],
+    "queryPattern": "(?!)",
+    "candidatePathPatterns": [
+      "/en/(?:1521|2001|1545|SUB|Matic|Super|Master|Ocean|T-183)[A-Za-z0-9-]*-[A-Za-z0-9-]+"
+    ]
+  },
+  {
+    "key": "swatch.official",
+    "name": "Swatch",
+    "startUrl": "https://www.swatch.com/en-us/watches/",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/en-us/watches/",
+      "/en-us/[a-z0-9-]+/[A-Z0-9]{5,}[.]html"
+    ],
+    "queryPattern": "(?!)",
+    "candidatePathPatterns": [
+      "/en-us/[a-z0-9-]+/[A-Z0-9]{5,}[.]html"
+    ]
+  },
+  {
+    "key": "movado.official",
+    "name": "Movado",
+    "startUrl": "https://www.movado.com/us/en/shop-watches/shop-all-watches",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/us/en/shop-watches/shop-all-watches",
+      "/us/en/shop-watches/[a-z0-9.-]+-[0-9]{7}[.]html"
+    ],
+    "queryPattern": "(?!)",
+    "candidatePathPatterns": [
+      "/us/en/shop-watches/[a-z0-9.-]+-[0-9]{7}[.]html"
+    ]
+  },
+  {
+    "key": "ball.official",
+    "name": "Ball",
+    "startUrl": "https://www.ballwatch.com/en/collections",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/en/collections",
+      "/en/ball-watches/[A-Za-z0-9-]+/[A-Z0-9.-]+",
+      "/en/ball-watches/[A-Za-z0-9-]+"
+    ],
+    "queryPattern": "(?!)",
+    "candidatePathPatterns": [
+      "/en/ball-watches/[A-Za-z0-9-]+/[A-Z0-9.-]+"
+    ]
+  },
+  {
+    "key": "le-jour.official",
+    "name": "Le Jour",
+    "startUrl": "https://www.lejourwatches.ch/collections",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/collections",
+      "/collections/[a-z0-9-]+/products/lj-[a-z0-9-]+",
+      "/collections/[a-z0-9-]+"
+    ],
+    "queryPattern": "(?!)",
+    "candidatePathPatterns": [
+      "/collections/[a-z0-9-]+/products/lj-[a-z0-9-]+"
+    ]
+  },
+  {
+    "key": "doxa.official",
+    "name": "Doxa",
+    "startUrl": "https://doxawatches.com/collections",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/collections",
+      "/products/(?:sub-|doxa-army)[a-z0-9-]+",
+      "/collections/(?:sub-|doxa-army)[a-z0-9-]*"
+    ],
+    "queryPattern": "variant=[0-9]+",
+    "candidatePathPatterns": [
+      "/products/(?:sub-|doxa-army)[a-z0-9-]+"
+    ]
+  },
+  {
+    "key": "arnold-son.official",
+    "name": "Arnold & Son",
+    "startUrl": "https://www.arnoldandson.com/all-watches/",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/all-watches/",
+      "/collections/[a-z0-9-]+/[a-z0-9-]+/"
+    ],
+    "queryPattern": "(?!)",
+    "candidatePathPatterns": [
+      "/collections/[a-z0-9-]+/[a-z0-9-]+/"
+    ]
+  },
+  {
+    "key": "armin-strom.official",
+    "name": "Armin Strom",
+    "startUrl": "https://arminstrom.com/watch-collection/",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/watch-collection/",
+      "/watch-collections/[a-z0-9-]+/"
+    ],
+    "queryPattern": "(?!)",
+    "candidatePathPatterns": [
+      "/watch-collections/[a-z0-9-]+/"
+    ]
+  },
+  {
+    "key": "montblanc.official",
+    "name": "Montblanc",
+    "startUrl": "https://www.montblanc.com/en-us/watches",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/en-us/watches",
+      "/en-us/montblanc-(?!.*(?:strap|bracelet-|cufflinks))[a-z0-9-]+-MB[0-9]+[.]html"
+    ],
+    "queryPattern": "(?!)",
+    "candidatePathPatterns": [
+      "/en-us/montblanc-(?!.*(?:strap|bracelet-|cufflinks))[a-z0-9-]+-MB[0-9]+[.]html"
+    ]
+  },
+  {
+    "key": "girard-perregaux.official",
+    "name": "Girard-Perregaux",
+    "startUrl": "https://www.girard-perregaux.com/watches",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/watches",
+      "/watches/[a-z0-9-]+/[0-9]{5}-[a-z0-9-]+"
+    ],
+    "queryPattern": "(?!)",
+    "candidatePathPatterns": [
+      "/watches/[a-z0-9-]+/[0-9]{5}-[a-z0-9-]+"
+    ]
+  },
+  {
+    "key": "wempe.official",
+    "name": "Wempe",
+    "startUrl": "https://www.wempe.com/en-int/watches/wempe-glashuette-i-sa/",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/en-int/watches/wempe-glashuette-i-sa/",
+      "/en-int/watches/wempe-glashuette-i-sa/[a-z0-9-]+/[a-z0-9-]+-w[a-z][0-9]+"
+    ],
+    "queryPattern": "c=[0-9]+",
+    "candidatePathPatterns": [
+      "/en-int/watches/wempe-glashuette-i-sa/[a-z0-9-]+/[a-z0-9-]+-w[a-z][0-9]+"
+    ]
+  },
+  {
+    "key": "maurice-lacroix.official",
+    "name": "Maurice Lacroix",
+    "startUrl": "https://www.mauricelacroix.com/us_en/watches/watches-all-watches",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/us_en/watches/watches-all-watches",
+      "/us_en/watches/(?:[a-z0-9_-]+/)+[A-Z0-9-]+[.]html"
+    ],
+    "queryPattern": "(?!)",
+    "candidatePathPatterns": [
+      "/us_en/watches/(?:[a-z0-9_-]+/)+[A-Z0-9-]+[.]html"
+    ]
+  },
+  {
+    "key": "ebel.official",
+    "name": "Ebel",
+    "startUrl": "https://www.ebel.com/default/explore-watches/",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/default/explore-watches/",
+      "/us/default/shop-watches/[a-z0-9-]+-[0-9]{7}[.]html"
+    ],
+    "queryPattern": "(?!)",
+    "candidatePathPatterns": [
+      "/us/default/shop-watches/[a-z0-9-]+-[0-9]{7}[.]html"
+    ]
+  },
+  {
+    "key": "f-p-journe.official",
+    "name": "F.P. Journe",
+    "startUrl": "https://www.fpjourne.com/collections",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/collections",
+      "/collections/[a-z0-9-]+-collection/[a-z0-9-]+",
+      "/collections/[a-z0-9-]+-collection"
+    ],
+    "queryPattern": "cat=current-watches",
+    "candidatePathPatterns": [
+      "/collections/[a-z0-9-]+-collection/[a-z0-9-]+"
+    ]
+  },
+  {
+    "key": "jaquet-droz.official",
+    "name": "Jaquet Droz",
+    "startUrl": "https://www.jaquet-droz.com/en/jaquet-droz-art-pieces",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/en/jaquet-droz-art-pieces",
+      "/(?:tourbillon-|petite-heure-minute-|grande-seconde-)[a-z0-9-]+"
+    ],
+    "queryPattern": "(?!)",
+    "candidatePathPatterns": [
+      "/(?:tourbillon-|petite-heure-minute-|grande-seconde-)[a-z0-9-]+"
+    ]
+  },
+  {
+    "key": "tutima.official",
+    "name": "Tutima",
+    "startUrl": "https://tutima.com/watches/",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/watches/",
+      "/watch/[a-z0-9-]+-[0-9]{4}-[0-9]{2}/",
+      "/watches/[a-z0-9-]+/"
+    ],
+    "queryPattern": "(?!)",
+    "candidatePathPatterns": [
+      "/watch/[a-z0-9-]+-[0-9]{4}-[0-9]{2}/"
+    ]
+  },
+  {
+    "key": "eberhard-co.official",
+    "name": "Eberhard & Co.",
+    "startUrl": "https://www.eberhard-co-watches.ch/en/collections/",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/en/collections/",
+      "/en/product/[a-z0-9-]+-[0-9]{5}-[a-z0-9-]+/",
+      "/en/collection/[a-z0-9-]+-en/"
+    ],
+    "queryPattern": "(?!)",
+    "candidatePathPatterns": [
+      "/en/product/[a-z0-9-]+-[0-9]{5}-[a-z0-9-]+/"
+    ]
+  },
+  {
+    "key": "van-cleef-arpels.official",
+    "name": "Van Cleef & Arpels",
+    "startUrl": "https://www.vancleefarpels.com/us/en/collections/watches.html",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/us/en/collections/watches[.]html",
+      "/us/en/collections/watches/[a-z0-9-]+/vc[a-z0-9]{8}---[a-z0-9-]*watch[a-z0-9-]*[.]html",
+      "/us/en/collections/watches/[a-z0-9-]+[.]html"
+    ],
+    "queryPattern": "(?!)",
+    "candidatePathPatterns": [
+      "/us/en/collections/watches/[a-z0-9-]+/vc[a-z0-9]{8}---[a-z0-9-]*watch[a-z0-9-]*[.]html"
+    ]
+  },
+  {
+    "key": "edox.official",
+    "name": "Edox",
+    "startUrl": "https://www.edox.ch/collection/edox-co-1/",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/collection/edox-co-1/",
+      "/product/co-1-[a-z0-9-]+/"
+    ],
+    "queryPattern": "(?!)",
+    "candidatePathPatterns": [
+      "/product/co-1-[a-z0-9-]+/"
+    ]
+  },
+  {
+    "key": "minase.official",
+    "name": "Minase",
+    "startUrl": "https://minase-watches.com/divido",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/divido",
+      "/product/vm[a-z0-9-]+"
+    ],
+    "queryPattern": "(?!)",
+    "candidatePathPatterns": [
+      "/product/vm[a-z0-9-]+"
+    ]
+  },
+  {
+    "key": "laco.official",
+    "name": "Laco",
+    "startUrl": "https://www.laco.de/en/watches/pilot-watch-original",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/en/watches/pilot-watch-original",
+      "/en/watches/pilot-watch-original/[a-z0-9-]+/[0-9]+"
+    ],
+    "queryPattern": "(?!)",
+    "candidatePathPatterns": [
+      "/en/watches/pilot-watch-original/[a-z0-9-]+/[0-9]+"
+    ]
+  },
+  {
+    "key": "archimede.official",
+    "name": "Archimede",
+    "startUrl": "https://www.archimede-watches.com/OUTDOOR/OUTDOOR-41-Chronograph/",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/OUTDOOR/OUTDOOR-41-Chronograph/",
+      "/UA[0-9A-Za-z.-]+"
+    ],
+    "queryPattern": "(?!)",
+    "candidatePathPatterns": [
+      "/UA[0-9A-Za-z.-]+"
+    ]
+  },
+  {
+    "key": "damasko.official",
+    "name": "Damasko",
+    "startUrl": "https://www.damasko-watches.com/en/Current-collection/Three-hand-models/",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/en/Current-collection/Three-hand-models/",
+      "/en/[A-Za-z0-9-]+/SW[0-9A-Z.-]+"
+    ],
+    "queryPattern": "(?!)",
+    "candidatePathPatterns": [
+      "/en/[A-Za-z0-9-]+/SW[0-9A-Z.-]+"
+    ]
+  },
+  {
+    "key": "flik-flak.official",
+    "name": "Flik Flak",
+    "startUrl": "https://www.flikflak.com/en-us/all-kids-watches-1/",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/en-us/all-kids-watches-1/",
+      "/en-us/[a-z0-9-]+/F[A-Z0-9]{4,}[.]html"
+    ],
+    "queryPattern": "(?!)",
+    "candidatePathPatterns": [
+      "/en-us/[a-z0-9-]+/F[A-Z0-9]{4,}[.]html"
+    ]
+  },
+  {
+    "key": "fossil.official",
+    "name": "Fossil",
+    "startUrl": "https://www.fossil.com/en-kr/watches/",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/en-kr/watches/",
+      "/en-kr/products/[a-z0-9-]+/[A-Z]{2,4}[0-9A-Z]+[.]html"
+    ],
+    "queryPattern": "(?!)",
+    "candidatePathPatterns": [
+      "/en-kr/products/[a-z0-9-]+/[A-Z]{2,4}[0-9A-Z]+[.]html"
+    ]
+  },
+  {
+    "key": "raymond-weil.official",
+    "name": "Raymond Weil",
+    "startUrl": "https://www.raymond-weil.com/en-int/collections/all",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/en-int/collections/all",
+      "/en-int/products/[a-z0-9-]+-watch-[0-9]+-mm"
+    ],
+    "queryPattern": "(?!)",
+    "candidatePathPatterns": [
+      "/en-int/products/[a-z0-9-]+-watch-[0-9]+-mm"
+    ]
+  },
+  {
+    "key": "titoni.official",
+    "name": "Titoni",
+    "startUrl": "https://www.titoni.ch/ch/en/all-watches/",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/ch/en/all-watches/",
+      "/ch/en/(?:gents|ladies)-watches/[a-z0-9-]+/detail/[A-Za-z0-9-]+/"
+    ],
+    "queryPattern": "(?!)",
+    "candidatePathPatterns": [
+      "/ch/en/(?:gents|ladies)-watches/[a-z0-9-]+/detail/[A-Za-z0-9-]+/"
+    ]
+  },
+  {
+    "key": "stowa.official",
+    "name": "Stowa",
+    "startUrl": "https://www.stowa.de/watches",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/watches",
+      "/(?:antea-classic-ks|flieger-classic-40)-[a-z0-9_-]+"
+    ],
+    "queryPattern": "(?!)",
+    "candidatePathPatterns": [
+      "/(?:antea-classic-ks|flieger-classic-40)-[a-z0-9_-]+"
+    ]
+  },
+  {
+    "key": "invicta.official",
+    "name": "Invicta",
+    "startUrl": "https://www.invictawatch.com/watches/akula",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/watches/akula",
+      "/watches/detail/[0-9]+-akula-(?:men|women)"
+    ],
+    "queryPattern": "(?!)",
+    "candidatePathPatterns": [
+      "/watches/detail/[0-9]+-akula-(?:men|women)"
+    ]
+  },
+  {
+    "key": "harry-winston.official",
+    "name": "Harry Winston",
+    "startUrl": "https://www.harrywinston.com/en/products/harry-winston-emerald-collection",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/en/products/harry-winston-emerald-collection",
+      "/en/products/harry-winston-emerald-collection/[a-z0-9-]+/[a-z0-9-]+"
+    ],
+    "queryPattern": "(?!)",
+    "candidatePathPatterns": [
+      "/en/products/harry-winston-emerald-collection/[a-z0-9-]+/[a-z0-9-]+"
+    ]
+  },
+  {
+    "key": "victorinox.official",
+    "name": "Victorinox",
+    "startUrl": "https://www.victorinox.com/en-GB/Products/Watches/c/TP/",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/en-GB/Products/Watches/c/TP/",
+      "/en-GB/Products/Watches/[A-Za-z-]+/[A-Za-z0-9-]+/p/[0-9]+/"
+    ],
+    "queryPattern": "(?!)",
+    "candidatePathPatterns": [
+      "/en-GB/Products/Watches/[A-Za-z-]+/[A-Za-z0-9-]+/p/[0-9]+/"
+    ]
+  },
+  {
+    "key": "ulysse-nardin.official",
+    "name": "Ulysse Nardin",
+    "startUrl": "https://www.ulysse-nardin.com/watches/freak",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/watches/freak",
+      "/watches/freak/[0-9]{4}-[a-z0-9-]+"
+    ],
+    "queryPattern": "(?!)",
+    "candidatePathPatterns": [
+      "/watches/freak/[0-9]{4}-[a-z0-9-]+"
+    ]
+  },
+  {
+    "key": "epos.official",
+    "name": "Epos",
+    "startUrl": "https://epos.ch/en/",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/en/",
+      "/en/product/[0-9]{4}-[0-9-]+/"
+    ],
+    "queryPattern": "(?!)",
+    "candidatePathPatterns": [
+      "/en/product/[0-9]{4}-[0-9-]+/"
+    ]
+  },
+  {
+    "key": "corum.official",
+    "name": "Corum",
+    "startUrl": "https://www.corum.ch/en/coin-250th-usa-anniversary/",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/en/coin-250th-usa-anniversary/",
+      "/en/collections/heritage/coin-250th-usa-anniversary/c[0-9a-z-]+/?"
+    ],
+    "queryPattern": "(?!)",
+    "candidatePathPatterns": [
+      "/en/collections/heritage/coin-250th-usa-anniversary/c[0-9a-z-]+/?"
+    ]
+  },
+  {
+    "key": "balmain.official",
+    "name": "Balmain",
+    "startUrl": "https://www.balmainwatches.com/en/collections/be-balmain/",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/en/collections/be-balmain/",
+      "/en/(?:collections/)?be-balmain-[a-z0-9-]+-b[0-9]+[.]html"
+    ],
+    "queryPattern": "(?!)",
+    "candidatePathPatterns": [
+      "/en/(?:collections/)?be-balmain-[a-z0-9-]+-b[0-9]+[.]html"
+    ]
+  },
+  {
+    "key": "eterna.official",
+    "name": "Eterna",
+    "startUrl": "https://shop.eterna.com/collections/kontiki-collection",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/collections/kontiki-collection",
+      "/collections/kontiki-collection/products/[a-z0-9-]+"
+    ],
+    "queryPattern": "(?!)",
+    "candidatePathPatterns": [
+      "/collections/kontiki-collection/products/[a-z0-9-]+"
+    ]
+  },
+  {
+    "key": "zodiac.official",
+    "name": "Zodiac",
+    "startUrl": "https://www.zodiacwatches.com/watches/collections/super-sea-wolf-core/",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/watches/collections/super-sea-wolf-core/",
+      "/(?:en-us/)?products/[a-z0-9-]+/ZO[0-9]+[.]html"
+    ],
+    "queryPattern": "(?!)",
+    "candidatePathPatterns": [
+      "/(?:en-us/)?products/[a-z0-9-]+/ZO[0-9]+[.]html"
+    ]
+  },
+  {
+    "key": "carl-f-bucherer.official",
+    "name": "Carl F. Bucherer",
+    "startUrl": "https://www.carl-f-bucherer.com/en/watches/novelties",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/en/watches/novelties",
+      "/en/watches/[a-z0-9-]+-00-[0-9-]+"
+    ],
+    "queryPattern": "(?!)",
+    "candidatePathPatterns": [
+      "/en/watches/[a-z0-9-]+-00-[0-9-]+"
+    ]
+  },
+  {
+    "key": "calvin-klein.official",
+    "name": "Calvin Klein",
+    "startUrl": "https://www.calvinklein.co.uk/mens-watches",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/mens-watches",
+      "/[a-z0-9-]+-watch-w[a-z][0-9]+"
+    ],
+    "queryPattern": "(?!)",
+    "candidatePathPatterns": [
+      "/[a-z0-9-]+-watch-w[a-z][0-9]+"
+    ]
+  },
+  {
+    "key": "franck-muller.official",
+    "name": "Franck Muller",
+    "startUrl": "https://franckmuller-japan.com/en/collections/vanguard",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/en/collections/vanguard",
+      "/en/collections/vanguard/products/[a-z0-9-]+"
+    ],
+    "queryPattern": "(?!)",
+    "candidatePathPatterns": [
+      "/en/collections/vanguard/products/[a-z0-9-]+"
+    ]
+  },
+  {
+    "key": "revue-thommen.official",
+    "name": "Revue Thommen",
+    "startUrl": "https://revuethommenusa.com/",
+    "pathPrefixes": [],
+    "pathPatterns": [
+      "/",
+      "/collections/jubilee/products/revue-thommen-mens-diver-[a-z0-9-]+-watch-[0-9]{5}-[0-9]{4}"
+    ],
+    "queryPattern": "(?!)",
+    "candidatePathPatterns": [
+      "/collections/jubilee/products/revue-thommen-mens-diver-[a-z0-9-]+-watch-[0-9]{5}-[0-9]{4}"
     ]
   }
 ]

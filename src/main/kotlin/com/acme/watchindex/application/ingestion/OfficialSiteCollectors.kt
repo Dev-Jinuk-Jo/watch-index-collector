@@ -46,7 +46,7 @@ internal class OfficialSiteCollector(
         CollectorDefinition(
             key = rule.key,
             version =
-                if (rule.key == ROLEX_COLLECTOR_KEY) "2.2.0"
+                if (rule.key == ROLEX_COLLECTOR_KEY || rule.key in StorefrontEvidence.keys) "2.2.0"
                 else if (
                     OfficialListingEvidence.supports(key = rule.key) ||
                         rule.key in ANCHOR_CATALOG_KEYS ||
@@ -112,6 +112,14 @@ internal class OfficialSiteCollector(
     ): ExtractedPage {
         val document = Jsoup.parse(body.inputStream(), null, url.toString())
         return when {
+            rule.key in StorefrontEvidence.keys ->
+                StorefrontEvidence.listing(
+                    mapper = mapper,
+                    document = document,
+                    url = url,
+                    rule = rule,
+                    detailKey = detailCollectorKey,
+                )
             rule.key == LONGINES_COLLECTOR_KEY ->
                 LonginesListingEvidence.extract(
                     document = document,
@@ -691,7 +699,7 @@ internal class OfficialDetailCollector(
         CollectorDefinition(
             key = "${rule.key}.detail",
             version =
-                if (rule.key == RADO_COLLECTOR_KEY) "2.2.0"
+                if (rule.key == RADO_COLLECTOR_KEY || rule.key in StorefrontEvidence.keys) "2.2.0"
                 else if (
                     rule.key in ANCHOR_CATALOG_KEYS ||
                         rule.key in
@@ -763,6 +771,7 @@ internal class OfficialDetailCollector(
             -> isCandidatePath(rule = rule, path = url.path)
             CREDOR_COLLECTOR_KEY ->
                 url.rawQuery != null && isCandidatePath(rule = rule, path = url.path)
+            in StorefrontEvidence.keys -> isCandidatePath(rule = rule, path = url.path)
             in ANCHOR_CATALOG_KEYS ->
                 url.rawQuery == null && isCandidatePath(rule = rule, path = url.path)
             HAMILTON_COLLECTOR_KEY,
@@ -842,6 +851,13 @@ internal class OfficialDetailCollector(
         url: URI,
     ): ExtractedPage =
         when (rule.key) {
+            in StorefrontEvidence.keys ->
+                StorefrontEvidence.detail(
+                    document = document,
+                    url = url,
+                    rule = rule,
+                    mapper = mapper,
+                )
             IWC_COLLECTOR_KEY -> IwcEvidence.detail(document = document, url = url, rule = rule)
             FREDERIQUE_CONSTANT_KEY ->
                 FrederiqueConstantEvidence.detail(document = document, url = url, rule = rule)
@@ -870,6 +886,7 @@ internal class OfficialDetailCollector(
         when (rule.key) {
             OMEGA_KR_KEY,
             in ANCHOR_CATALOG_KEYS,
+            in StorefrontEvidence.keys,
             -> extractCatalogDetail(document = document, url = url)
             HAMILTON_COLLECTOR_KEY ->
                 HamiltonDetailEvidence.extract(
@@ -1222,13 +1239,15 @@ internal fun acceptsOfficialUrl(
 private fun acceptsOfficialQuery(
     rule: OfficialSiteRule,
     url: URI,
-): Boolean {
-    if (url.rawQuery == null) return true
-    return when (rule.key) {
-        in ORIENT_COLLECTOR_KEYS -> OrientListingEvidence.acceptsPagination(rule = rule, url = url)
+): Boolean =
+    when {
+        rule.key in StorefrontEvidence.keys ->
+            StorefrontEvidence.acceptsQuery(rule = rule, url = url)
+        url.rawQuery == null -> true
+        rule.key in ORIENT_COLLECTOR_KEYS ->
+            OrientListingEvidence.acceptsPagination(rule = rule, url = url)
         else -> acceptsCatalogQuery(rule = rule, url = url)
     }
-}
 
 private fun acceptsCatalogQuery(
     rule: OfficialSiteRule,
@@ -1376,7 +1395,8 @@ private val ANCHOR_CATALOG_KEYS =
 private const val LONGINES_COLLECTOR_KEY = "longines.official"
 private const val MIDO_COLLECTOR_KEY = "mido.official"
 private val DISTINCT_OFFICIAL_STAGE_KEYS =
-    ANCHOR_CATALOG_KEYS +
+    StorefrontEvidence.keys +
+        ANCHOR_CATALOG_KEYS +
         setOf(MIDO_COLLECTOR_KEY, LONGINES_COLLECTOR_KEY, OMEGA_COLLECTOR_KEY, OMEGA_KR_KEY)
 private const val CREDOR_COLLECTOR_KEY = "credor.official"
 private const val ORIENT_COLLECTOR_KEY = "orient.official"
