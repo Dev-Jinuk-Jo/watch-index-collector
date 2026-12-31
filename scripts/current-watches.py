@@ -101,15 +101,32 @@ def description_facts(store, title, body, add):
         for match in re.finditer(r'\b(automatic|quartz)\b', title, re.I):
             add('movement', match[1].lower(), '', title if len(title) <= 140 else match[0])
     for value, pattern in (
-            ('automatic', r'automatic jump hour movement|mouvement automatique|automatic-werk'),
+            ('automatic', r'automatic jump hour movement|mouvement automatique|automatic-werk|mechanizm automatyczny'),
             ('manual winding', r'schweizer handaufzug'),
-            ('quartz', r'mouvement à quartz|quarz-werk')):
+            ('quartz', r'mouvement à quartz|quarz-werk|mechanizm kwarcowy')):
         for match in re.finditer(r'\b(?:' + pattern + r')\b', body, re.I):
             add('movement', value, '', match[0])
 
-    for match in re.finditer(r'\b(stainless steel|titanium) (?:watch )?case\b(?![- ]back)|\b(Edelstahl|Titan)gehäuse\b', body, re.I):
+    for match in re.finditer(r'\b(stainless[- ]steel|titanium) (?:watch )?case\b(?![- ]back)|\b(Edelstahl|Titan)gehäuse\b', body, re.I):
         value = 'titanium' if match[0].lower().startswith('titan') else 'stainless steel'
         add('case_material', value, '', match[0])
+    for match in re.finditer(r'\b(square|rectangular|round|octagonal|cushion[- ]shaped) case\b(?![- ]back)', body, re.I):
+        add('case_shape', match[1].lower(), '', match[0])
+    for match in re.finditer(r'\b(sun[- ]?ray|sunburst|brushed|waffle textured) dial\b(?!s|[- ]ring)', body, re.I):
+        add('dial_finish', match[1].lower(), '', match[0])
+    for match in re.finditer(r'\b(?:diameter of the case:|średnica zegarka to) (\d{2}(?:[.,]\d+)?)\s*mm\b', body, re.I):
+        add('case_diameter', match[1].replace(',', '.'), 'mm', match[0])
+    for match in re.finditer(r'\bcase measures (\d{2}(?:[.,]\d+)?)\s*mm in width\b', body, re.I):
+        add('case_width', match[1].replace(',', '.'), 'mm', match[0])
+    if store == 'doxa':
+        for match in re.finditer(r'\bat (\d{2}(?:[.,]\d+)?)\s*mm, the case diameter\b', body, re.I):
+            add('case_diameter', match[1].replace(',', '.'), 'mm', match[0])
+    if store == 'balticus':
+        for match in re.finditer(r'\bszafirow(?:e szkiełko|e szkło|ym szkłem)\b', body, re.I):
+            add('crystal', 'sapphire', '', match[0])
+    if store == 'bellross':
+        for match in re.finditer(r'\bcalibre (BR-CAL\.\d{3})\b(?![-/])', body, re.I):
+            add('caliber', match[1], '', match[0])
     if store == 'aristo':
         for match in re.finditer(r'(?:Edelstahl(?:gehäuse)?|Titangehäuse|Gehäuse)(?: (?:poliert|satiniert|gebürstet))?, Ø\s*(\d{2}(?:[.,]\d+)?)\s*mm\b', body, re.I):
             add('case_diameter', match[1].replace(',', '.'), 'mm', match[0])
@@ -118,10 +135,13 @@ def description_facts(store, title, body, add):
 
     for match in re.finditer(
             r'\b(?:wasserdicht(?:heit)?|étanchéité|étanche)(?: (?:bis|à|de))?[: ]+\s*(\d{1,4})\s*(atm|bar|m)\b'
-            r'|(?<![\d.,])\b(\d{1,4})\s*(atm|bar|m|meters?|metres?) (?:of )?water (?:rating|resistance|resistant)\b',
+            r'|\b(?:wodoszczelnoś(?:ć|cią)(?: na poziomie)?|pressure-resistant to|waterproof to a depth of|water resistance at) (\d{1,4})\s*(atm|bar|m|metres?|meters?)\b'
+            r'|(?<![\d.,])\b(\d{1,4})\s*(atm|bar|m|meters?|metres?) (?:of )?(?:water (?:rating|resistance|resistant)|waterproof rating)\b',
             body, re.I):
-        unit = (match[2] or match[4]).lower()
-        add('water_resistance', match[1] or match[3], 'm' if unit.startswith('m') else unit, match[0])
+        number, unit = [g.lower() for g in match.groups() if g]
+        add('water_resistance', number, 'm' if unit.startswith('m') else unit, match[0])
+    for match in re.finditer(r'\brated at (\d{1,3})\s*ATM for dives\b', body, re.I):
+        add('water_resistance', match[1], 'atm', match[0])
 
     # Restrict identifiers to movement families with explicit manufacturer and model.
     for match in re.finditer(
@@ -144,6 +164,10 @@ def specifications(k,p,title,body):
                 return
         facts.setdefault(field,{}).setdefault((num,unit),source[:140])
     tags=' | '.join(p.get('tags') or [])
+    if k in ('avi8', 'nubeo', 'spinnaker'):
+        series = text(p.get('vendor'))
+        if rx(r'\bautomatic\b', series) and not rx(r'\b(?:quartz|solar|hybrid)\b', series):
+            add('movement', 'automatic', '', series)
     for tag in p.get('tags') or []:
         m=re.fullmatch(r'(?:(?:movement(?: type)?|mvmt|type)[ _:-]+)?(automatic|quartz|solar|manual winding)(?: powered)?',tag,re.I)
         if m:add('movement',m[1].lower(),'',tag)

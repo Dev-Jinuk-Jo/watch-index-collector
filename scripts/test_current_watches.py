@@ -8,6 +8,7 @@ import json
 import runpy
 
 from fetch_official import collect
+from venezianico import detail_facts
 
 catalog = runpy.run_path(str(Path(__file__).with_name('current-watches.py')))
 
@@ -61,6 +62,36 @@ class CatalogTests(TestCase):
         self.assertEqual(facts['water_resistance']['unit'], 'atm')
         self.assertEqual(facts['movement']['value'], 'quartz')
 
+    def test_explicit_case_dial_and_pressure_labels(self):
+        facts = self.facts('At 40mm, the case diameter of the SUB 600T remains unchanged. '
+                           'The case is pressure-resistant to 60 bar (600 meters).', store='doxa')
+        self.assertEqual(facts['case_diameter']['value'], '40')
+        self.assertEqual(facts['water_resistance']['unit'], 'bar')
+        self.assertEqual(facts['water_resistance']['value'], '60')
+        facts = self.facts('A cushion-shaped case with a sunray dial. Waterproof to a depth of 100 metres (10 ATM)')
+        self.assertEqual(facts['case_shape']['value'], 'cushion-shaped')
+        self.assertEqual(facts['dial_finish']['value'], 'sunray')
+        self.assertEqual(facts['water_resistance']['value'], '100')
+        self.assertEqual(self.facts('Square case back. Silver sunray dials. Bracelet 20 mm.'), {})
+        self.assertNotIn('case_diameter', self.facts('40mm case', 'Arthur 40mm'))
+        self.assertNotIn('case_shape', self.facts('Square case or round case.'))
+
+    def test_polish_watch_labels(self):
+        facts = self.facts('Średnica zegarka to 34mm. Mechanizm automatyczny, szafirowe szkiełko. '
+                           'Wodoszczelność na poziomie 10 ATM.', store='balticus')
+        self.assertEqual(facts['case_diameter']['value'], '34')
+        self.assertEqual(facts['movement']['value'], 'automatic')
+        self.assertEqual(facts['crystal']['value'], 'sapphire')
+        self.assertEqual(facts['water_resistance']['value'], '10')
+        self.assertEqual(self.facts('Z wodoszczelnością 20 ATM')['water_resistance']['value'], '20')
+
+    def test_series_only_for_stores_using_vendor_as_collection(self):
+        item = dict(product_type='Watches', tags=[], vendor='Orbiter Automatic Limited Edition')
+        extract = catalog['specifications']
+        self.assertEqual(extract('nubeo', item, 'Ocean', '')['movement']['evidence'], item['vendor'])
+        self.assertEqual(extract('other', item, 'Ocean', ''), {})
+        self.assertEqual(extract('avi8', item, 'Quartz', ''), {})
+
     def test_ambiguous_and_unrelated_specs_are_omitted(self):
         self.assertEqual(self.facts('Steel dial Ø 32 mm, titanium case back. 1.5 ATM water rating.',
                                     title='Mecha-quartz', store='aristo'), {})
@@ -100,6 +131,50 @@ class CatalogTests(TestCase):
 
 
 class SnapshotTests(TestCase):
+    def test_venezianico_labels(self):
+        facts = detail_facts(['CASE: Ø 40 mm, 44 mm lug-to-lug', 'THICKNESS: 9.95 mm, including crystal',
+                              'CRYSTAL: Sapphire, 1.4 mm thickness', 'BEZEL: 120 clicks WR: 20ATM (= 200mt)'])
+        self.assertEqual(facts['case_thickness']['value'], '9.95')
+        self.assertEqual(facts['lug_to_lug']['value'], '44')
+        self.assertEqual(facts['case_diameter']['value'], '40')
+        self.assertEqual(facts['water_resistance']['value'], '20')
+        self.assertNotIn('case_material', detail_facts(['BEZEL: Stainless Steel']))
+        self.assertNotIn('case_diameter', detail_facts(['CASE: Ø39mm', 'DIMENSIONS: Ø42mm']))
+
+    @skipUnless((catalog['ROOT'] / '.run/venezianico/sources.jsonl').exists(), 'No product detail snapshots')
+    def test_venezianico_snapshots(self):
+        root = catalog['ROOT'] / '.run/venezianico'
+        with (catalog['OUT'] / 'service.jsonl').open() as stream:
+            listings = {r['productId']: r for r in map(json.loads, stream) if r['store'] == 'venezianico'}
+        checked = {}
+        with (root / 'sources.jsonl').open() as stream:
+            for source in map(json.loads, stream):
+                product = source['productId']
+                self.assertNotIn(product, checked)
+                listing = listings[product]
+                self.assertEqual(source['url'], listing['url'])
+                self.assertEqual(source['sku'], listing['sku'])
+                self.assertEqual(source['snapshot'], product + '.txt')
+                raw = (root / source['snapshot']).read_bytes()
+                identity, *lines = raw.decode().splitlines()
+                if source['sku']:
+                    self.assertEqual(identity, 'Ref. ' + source['sku'])
+                else:
+                    self.assertTrue(listing['name'].replace(' - ', ' ').startswith(identity))
+                facts = detail_facts(lines)
+                for fact in facts.values():
+                    self.assertIn(fact['evidence'], lines)
+                    self.assertLessEqual(len(fact['evidence']), 140)
+                self.assertTrue({'case_diameter', 'lug_to_lug', 'case_material', 'caliber', 'crystal'} <= facts.keys(), product)
+                checked[product] = dict(listing, observed=source['observed'], snapshot=source['snapshot'],
+                                        sha256=sha256(raw).hexdigest(), facts=facts)
+        self.assertEqual(checked.keys(), listings.keys())
+        print('Venezianico', len(checked), Counter(key for row in checked.values() for key in row['facts']))
+        with (root / 'service.tmp').open('w', encoding='utf-8') as stream:
+            for row in checked.values():
+                stream.write(json.dumps(row, ensure_ascii=False) + '\n')
+        (root / 'service.tmp').replace(root / 'service.jsonl')
+
     @skipUnless((catalog['OUT'] / 'service.jsonl').exists(), 'Local service snapshot unavailable')
     def test_snapshot_coverage(self):
         # Compare identical product IDs against their original feed, without rewriting exports.
@@ -126,7 +201,7 @@ class SnapshotTests(TestCase):
                 checked.append(dict(row, facts=facts))
                 for key in new - old:
                     evidence = facts[key]['evidence']
-                    self.assertTrue(evidence and (evidence in title or evidence in body), (row['url'], evidence))
+                    self.assertTrue(evidence and (evidence in title or evidence in body or evidence == catalog['text'](item['vendor'])), (row['url'], evidence))
                 added.update(new - old)
                 removed.update(old - new)
                 total += 1
