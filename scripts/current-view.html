@@ -1,0 +1,37 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>공식 판매 시계 후보</title>
+<style>
+body{margin:4vw auto;padding:0 4vw;max-width:1050px;background:#f7f6f1;color:#192f2b;font:16px/1.6 system-ui}h1{margin:.3em 0;letter-spacing:-1.4px}small,b,a{color:#126855}input,select,button{padding:.75em;font:inherit;border:1px solid #becac4;border-radius:6px;background:white;max-width:100%}section{display:flex;gap:8px;flex-wrap:wrap}input{flex:1;min-width:200px}article{padding:16px 0;border-top:1px solid #ccd5cf;overflow-wrap:anywhere}summary,button{cursor:pointer}details{color:#415c56;font-size:14px}a{font-weight:650;text-underline-offset:4px}button{margin:12px 0}
+</style>
+<small id="stamp"></small><h1>공식 판매 시계 후보</h1>
+<p>수집 당시 공식 카탈로그에서 주문 가능한 옵션이 있던 상품입니다. 생산 여부와 현재 재고는 공식 링크에서 확인하세요. 옵션은 상품별로 묶었습니다.</p>
+<section><select aria-label="브랜드" id="brands"><option value="">전체 브랜드</option></select><input type="search" id="query" placeholder="상품명, 브랜드, SKU 또는 사양 검색" aria-label="검색"></section>
+<p id="count" aria-live="polite"></p><main></main><button id="more">더 보기</button>
+<script>
+const data=__DATA__, el=id=>document.getElementById(id), brands=el('brands'), query=el('query'), main=document.querySelector('main')
+const labels={case_diameter:'케이스 지름',case_width:'케이스 너비',case_size:'케이스 크기',case_length:'케이스 길이',case_thickness:'두께',case_height:'높이',lug_width:'러그 너비',lug_to_lug:'러그 간 길이',power_reserve:'파워 리저브',water_resistance:'방수',title_size:'상품명 표기',movement:'무브먼트',crystal:'글라스',case_material:'케이스 소재',dial_color:'다이얼 색상',band_width:'밴드 너비'}
+const names=[...new Set(data.map(r=>r[0]))].sort()
+el('stamp').textContent=data[0][5]+' UTC 기준  /  '+names.length+'개 브랜드'
+for(const name of names) brands.add(new Option(name,name))
+function add(parent,tag,value){const n=document.createElement(tag);n.textContent=value;parent.append(n);return n}
+let rows,offset
+function render(){
+ for(const [brand,name,url,facts,options] of rows.slice(offset,offset+60)){
+  const row=add(main,'article','')
+  add(row,'b',brand+'　')
+  const link=add(row,'a',name+' ↗');link.href=url;link.target='_blank';link.rel='noreferrer'
+  const d=add(row,'details','')
+  add(d,'summary',options.length+'개 옵션 · '+(Object.entries(facts).map(([k,v])=>(labels[k]||k)+' '+v.value+v.unit).join(' / ')||'사양 미추출'))
+  for(const [sku,title] of options)add(d,'div',[sku||'SKU 미표기',title].join(' '))
+  for(const [k,v] of Object.entries(facts))add(d,'div',(labels[k]||k)+' 원문  ·  '+v.evidence)
+ }
+ offset+=60;el('more').hidden=offset>=rows.length
+}
+function filter(){
+ const terms=query.value.trim().toLowerCase().split(/\s+/)
+ rows=data.filter(r=>(!brands.value||r[0]===brands.value)&&terms.every(t=>!t||JSON.stringify(r).toLowerCase().includes(t)))
+ offset=0;main.replaceChildren();el('count').textContent=rows.length.toLocaleString()+'개 상품';render()
+}
+brands.onchange=query.oninput=filter;el('more').onclick=render;filter()
+</script></html>

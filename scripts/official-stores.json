@@ -1,0 +1,642 @@
+{
+ "glycine": [
+  "Glycine",
+  "www.glycinewatches.com"
+ ],
+ "mondaine": [
+  "Mondaine",
+  "mondaine.com"
+ ],
+ "marathon": [
+  "Marathon",
+  "www.marathonwatch.com"
+ ],
+ "cwc": [
+  "CWC",
+  "www.cwcwatch.com"
+ ],
+ "bremont": [
+  "Bremont",
+  "www.bremont.com"
+ ],
+ "fortis": [
+  "Fortis",
+  "www.fortis-swiss.com"
+ ],
+ "yema": [
+  "Yema",
+  "yema.com"
+ ],
+ "luminox": [
+  "Luminox",
+  "luminox.com"
+ ],
+ "graham": [
+  "Graham",
+  "graham1695.com"
+ ],
+ "aristo": [
+  "Aristo",
+  "aristo-watch.de"
+ ],
+ "mathey": [
+  "Mathey-Tissot",
+  "matheytissot.com"
+ ],
+ "seagull": [
+  "Sea-Gull",
+  "en.seagullwatch.com"
+ ],
+ "nixon": [
+  "Nixon",
+  "www.nixon.com"
+ ],
+ "stuhrling": [
+  "Stührling Original",
+  "stuhrling.com"
+ ],
+ "ingersoll": [
+  "Ingersoll",
+  "ingersoll1892.com"
+ ],
+ "daniel": [
+  "Daniel Wellington",
+  "www.danielwellington.com"
+ ],
+ "bellross": [
+  "Bell & Ross",
+  "bellross.com"
+ ],
+ "eterna": [
+  "Eterna",
+  "shop.eterna.com"
+ ],
+ "lejour": [
+  "Le Jour",
+  "www.lejourwatches.ch"
+ ],
+ "raymond": [
+  "Raymond Weil",
+  "www.raymond-weil.com"
+ ],
+ "timex": [
+  "Timex",
+  "timex.com"
+ ],
+ "doxa": [
+  "Doxa",
+  "doxawatches.com"
+ ],
+ "farer": [
+  "Farer",
+  "farer.com"
+ ],
+ "lorier": [
+  "Lorier",
+  "www.lorierwatches.com"
+ ],
+ "zelos": [
+  "Zelos",
+  "zeloswatches.com"
+ ],
+ "baltic": [
+  "Baltic",
+  "baltic-watches.com"
+ ],
+ "spinnaker": [
+  "Spinnaker",
+  "spinnaker-watches.com"
+ ],
+ "henry": [
+  "Henry Archer",
+  "henryarcher.com"
+ ],
+ "nordgreen": [
+  "Nordgreen",
+  "nordgreen.com"
+ ],
+ "brew": [
+  "Brew",
+  "www.brew-watches.com"
+ ],
+ "studio": [
+  "Studio Underd0g",
+  "underd0g.com"
+ ],
+ "formex": [
+  "Formex",
+  "formexwatch.com"
+ ],
+ "unimatic": [
+  "Unimatic",
+  "www.unimaticwatches.com"
+ ],
+ "traska": [
+  "Traska",
+  "www.traskawatch.com"
+ ],
+ "nodus": [
+  "Nodus",
+  "www.noduswatches.com"
+ ],
+ "isotope": [
+  "Isotope",
+  "isotopewatches.com"
+ ],
+ "boldr": [
+  "BOLDR",
+  "www.boldrsupply.co"
+ ],
+ "benrus": [
+  "Benrus",
+  "www.benrus.com"
+ ],
+ "raven": [
+  "Raven",
+  "ravenwatches.com"
+ ],
+ "astor": [
+  "Astor+Banks",
+  "astorandbanks.com"
+ ],
+ "fears": [
+  "Fears",
+  "www.fearswatches.com"
+ ],
+ "danhenry": [
+  "Dan Henry",
+  "danhenrywatches.com"
+ ],
+ "kuoe": [
+  "Kuoe",
+  "www.kuoe-en.com"
+ ],
+ "jackmason": [
+  "Jack Mason",
+  "jackmasonbrand.com"
+ ],
+ "vaer": [
+  "Vaer",
+  "www.vaerwatches.com"
+ ],
+ "mrjones": [
+  "Mr Jones Watches",
+  "mrjoneswatches.com"
+ ],
+ "undone": [
+  "UNDONE",
+  "undone.com"
+ ],
+ "nubeo": [
+  "Nubeo",
+  "nubeowatches.com"
+ ],
+ "avi8": [
+  "AVI-8",
+  "avi-8.com"
+ ],
+ "momentum": [
+  "Momentum",
+  "momentumwatch.com"
+ ],
+ "bausele": [
+  "Bausele",
+  "www.bausele.com"
+ ],
+ "sternglas": [
+  "Sternglas",
+  "www.sternglas.com"
+ ],
+ "maen": [
+  "Maen",
+  "www.maenwatches.com"
+ ],
+ "oak": [
+  "Oak & Oscar",
+  "oakandoscar.com"
+ ],
+ "autodromo": [
+  "Autodromo",
+  "autodromo.com"
+ ],
+ "anordain": [
+  "anOrdain",
+  "anordain.com"
+ ],
+ "rze": [
+  "RZE",
+  "www.rzewatches.com"
+ ],
+ "monta": [
+  "Monta",
+  "montawatch.com"
+ ],
+ "sangin": [
+  "Sangin Instruments",
+  "sangininstruments.com"
+ ],
+ "weiss": [
+  "Weiss Watch Company",
+  "weisswatchcompany.com"
+ ],
+ "shinola": [
+  "Shinola",
+  "www.shinola.com"
+ ],
+ "bertucci": [
+  "Bertucci",
+  "bertucciwatches.com"
+ ],
+ "deepblue": [
+  "Deep Blue",
+  "deepbluewatches.com"
+ ],
+ "lumtec": [
+  "LÜM-TEC",
+  "lum-tec.com"
+ ],
+ "helm": [
+  "HELM",
+  "helmwatches.com"
+ ],
+ "vulcain": [
+  "Vulcain",
+  "vulcain.ch"
+ ],
+ "excelsior": [
+  "Excelsior Park",
+  "excelsiorparkwatches.com"
+ ],
+ "aquastar": [
+  "Aquastar",
+  "aquastar.ch"
+ ],
+ "helson": [
+  "Helson",
+  "www.helsonwatches.com"
+ ],
+ "tusen": [
+  "Tusenö",
+  "tuseno.com"
+ ],
+ "balticus": [
+  "Balticus",
+  "balticus-watches.com"
+ ],
+ "about": [
+  "AV86",
+  "av86.com"
+ ],
+ "bravur": [
+  "Bravur",
+  "bravurwatches.com"
+ ],
+ "triwa": [
+  "Triwa",
+  "triwa.com"
+ ],
+ "breda": [
+  "BREDA",
+  "www.breda.com"
+ ],
+ "mvmt": [
+  "MVMT",
+  "www.mvmt.com"
+ ],
+ "vincero": [
+  "Vincero",
+  "vincerocollective.com"
+ ],
+ "dwiss": [
+  "DWISS",
+  "www.dwiss.com"
+ ],
+ "vario": [
+  "Vario",
+  "vario.sg"
+ ],
+ "wisetime": [
+  "WISE",
+  "wisetimepiece.com"
+ ],
+ "xeric": [
+  "Xeric",
+  "www.xeric.com"
+ ],
+ "zinvo": [
+  "Zinvo",
+  "zinvo.us"
+ ],
+ "reserve": [
+  "Reservoir",
+  "reservoir-watch.com"
+ ],
+ "ciga": [
+  "CIGA Design",
+  "cigadesign.com"
+ ],
+ "geckota": [
+  "Geckota",
+  "www.geckota.com"
+ ],
+ "elliot": [
+  "Elliot Brown",
+  "elliotbrownwatches.com"
+ ],
+ "william": [
+  "William Wood",
+  "williamwoodwatches.com"
+ ],
+ "paulin": [
+  "Paulin",
+  "www.paulinwatches.com"
+ ],
+ "beaucroft": [
+  "Beaucroft",
+  "beaucroftwatches.com"
+ ],
+ "circula": [
+  "Circula",
+  "circulawatches.com"
+ ],
+ "depancel": [
+  "Depancel",
+  "depancel.com"
+ ],
+ "heron": [
+  "Héron",
+  "www.heronwatches.com"
+ ],
+ "wolbrook": [
+  "Wolbrook",
+  "wolbrook.com"
+ ],
+ "nivada": [
+  "Nivada Grenchen",
+  "nivadagrenchenofficial.com"
+ ],
+ "marloe": [
+  "Marloe Watch Company",
+  "www.marloewatchcompany.com"
+ ],
+ "bamford": [
+  "Bamford London",
+  "bamfordlondon.com"
+ ],
+ "furlan": [
+  "Furlan Marri",
+  "www.furlanmarri.com"
+ ],
+ "halios": [
+  "Halios",
+  "halioswatches.com"
+ ],
+ "js": [
+  "JS Watch Co.",
+  "www.jswatch.com"
+ ],
+ "liv": [
+  "LIV",
+  "www.livwatches.com"
+ ],
+ "magrette": [
+  "Magrette",
+  "magrette.com"
+ ],
+ "melbourne": [
+  "Melbourne Watch Company",
+  "www.melbournewatch.com.au"
+ ],
+ "montfort": [
+  "Montfort",
+  "montfortwatches.com"
+ ],
+ "neumi": [
+  "Nezumi",
+  "www.nezumistudios.com"
+ ],
+ "normal": [
+  "Normal",
+  "www.normaldesign.com"
+ ],
+ "oceaneva": [
+  "Oceaneva",
+  "oceaneva.com"
+ ],
+ "orion": [
+  "Orion",
+  "orionwatch.com"
+ ],
+ "panzera": [
+  "Panzera",
+  "panzerawatches.com"
+ ],
+ "praesidus": [
+  "Praesidus",
+  "praesidus.com"
+ ],
+ "rec": [
+  "REC",
+  "www.recwatches.com"
+ ],
+ "roebuck": [
+  "Roebuck",
+  "www.roebuckwatchco.com"
+ ],
+ "rotary": [
+  "Rotary",
+  "rotarywatches.com"
+ ],
+ "salthora": [
+  "Slow",
+  "www.slow-watches.com"
+ ],
+ "scurfa": [
+  "Scurfa",
+  "www.scurfawatches.com"
+ ],
+ "seals": [
+  "Seals",
+  "seals-watches.com"
+ ],
+ "signum": [
+  "Signum",
+  "www.signumwatches.com"
+ ],
+ "soldat": [
+  "Soldat",
+  "soldatwatch.com"
+ ],
+ "straton": [
+  "Straton",
+  "www.stratonwc.com"
+ ],
+ "swc": [
+  "Swiss Watch Company",
+  "swcusa.com"
+ ],
+ "torgoen": [
+  "Torgoen",
+  "torgoen.com"
+ ],
+ "ventus": [
+  "Ventus",
+  "ventuswatches.com"
+ ],
+ "vero": [
+  "VERO",
+  "vero-watch.com"
+ ],
+ "philip": [
+  "Philip Stein",
+  "philipstein.com"
+ ],
+ "pitzmann": [
+  "Pitzmann",
+  "www.pitzmann.com"
+ ],
+ "lil": [
+  "Lilienthal Berlin",
+  "www.lilienthal-berlin.com"
+ ],
+ "carpenter": [
+  "Carpenter Watches",
+  "carpenterwatches.com"
+ ],
+ "vannen": [
+  "Vannen",
+  "www.vannenwatches.com"
+ ],
+ "aera": [
+  "AERA",
+  "aera.co"
+ ],
+ "aquatico": [
+  "Aquatico",
+  "www.aquaticowatch.com"
+ ],
+ "benjamin": [
+  "Benjamin James",
+  "benjaminjameswatches.com"
+ ],
+ "braun": [
+  "Braun",
+  "braun-clocks.com"
+ ],
+ "cincinnati": [
+  "Cincinnati Watch Company",
+  "cincinnatiwatch.com"
+ ],
+ "corniche": [
+  "Corniche",
+  "cornichewatches.com"
+ ],
+ "crafter": [
+  "Crafter Blue",
+  "www.crafterblue.com"
+ ],
+ "danish": [
+  "Danish Design",
+  "danishdesign.com"
+ ],
+ "delma": [
+  "Delma",
+  "www.delmawatches.com"
+ ],
+ "detroit": [
+  "Detroit Watch Company",
+  "detroitwatchco.com"
+ ],
+ "eska": [
+  "Eska",
+  "www.eskawatches.com"
+ ],
+ "gravithin": [
+  "Gravithin",
+  "www.gravithin.com"
+ ],
+ "gruppo": [
+  "Gruppo Gamma",
+  "gruppogamma.com"
+ ],
+ "humism": [
+  "Humism",
+  "humism.com"
+ ],
+ "ice": [
+  "Ice-Watch",
+  "www.ice-watch.com"
+ ],
+ "knot": [
+  "Knot",
+  "en.knot-designs.com"
+ ],
+ "lebois": [
+  "Lebois & Co",
+  "www.lebois.com"
+ ],
+ "maven": [
+  "Maven",
+  "mavenwatches.com"
+ ],
+ "meraud": [
+  "Méraud",
+  "meraud-watches.com"
+ ],
+ "mwc": [
+  "MWC",
+  "mwcwatches.com"
+ ],
+ "oliver": [
+  "Oliver Green",
+  "olivergreen.com"
+ ],
+ "omologato": [
+  "Omologato",
+  "www.omologatowatches.com"
+ ],
+ "orient": [
+  "Orient",
+  "www.orientwatchusa.com"
+ ],
+ "pequignet": [
+  "Pequignet",
+  "pequignet.com"
+ ],
+ "protek": [
+  "ProTek",
+  "protekwatch.com"
+ ],
+ "redwood": [
+  "Redwood",
+  "www.redwoodwatches.com"
+ ],
+ "roamer": [
+  "Roamer",
+  "roamer.ch"
+ ],
+ "roue": [
+  "Roue",
+  "rouewatch.com"
+ ],
+ "szanto": [
+  "Szanto",
+  "szantotime.com"
+ ],
+ "twsteel": [
+  "TW Steel",
+  "twsteel.com"
+ ],
+ "vague": [
+  "Vague Watch Co.",
+  "vague-w.co.jp"
+ ],
+ "venezianico": [
+  "Venezianico",
+  "www.venezianico.com"
+ ],
+ "woodwatch": [
+  "WoodWatch",
+  "www.woodwatch.com"
+ ]
+}
