@@ -82,6 +82,18 @@ def candidates(row, product, body):
             add('functions', function, title, 'title')
     if re.search(r'\bsolar\b', title, re.I) and store in ('nixon', 'mvmt', 'vaer', 'vero'):
         add('energy_source', 'solar', title, 'title')
+    if store == 'shinola':
+        for m in re.finditer(r'\b(?:white mother of pearl dial|dial in white mother of pearl)\b', body, re.I):
+            add('dial_colors', 'white', m[0])
+        for m in re.finditer(r'\bpolished two-tone case\b', body, re.I):
+            add('case_colors', 'two-tone', m[0])
+        if re.search(r'\bWhite Mother of Pearl\b', title, re.I) and re.search(r'\bMother of Pearl dial\b', body, re.I):
+            add('dial_colors', 'white', title, 'title')
+    if store == 'pequignet':
+        for m in re.finditer(r'\bbo[iî]tier et d.un bracelet acier\b', body, re.I):
+            add('case_materials', 'steel', m[0])
+        for m in re.finditer(r'\bindique le jour, les heures, les minutes et les secondes\b', body, re.I):
+            add('functions', 'day', m[0])
     if store == 'philip':
         # A collection can include both square and round watches. Require a case description.
         for m in re.finditer(r'\b(square|round) case\b(?![- ]back)', body, re.I):

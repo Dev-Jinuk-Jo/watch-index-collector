@@ -38,6 +38,12 @@ def verify(row, address, html, redirect=None):
     links = re.findall(r'<link\b[^>]*\brel=["\x27]canonical["\x27][^>]*>', html, re.I)
     canonicals = {unescape(url) for link in links for url in re.findall(r'\bhref=["\x27]([^"\x27]+)', link)}
     ids = set(re.findall(r'"rtyp"\s*:\s*"product"\s*,\s*"rid"\s*:\s*(\d+)', html))
+    if not ids and original.netloc == 'benrus.com' and row.get('sku'):
+        # The first Hydrogen product is followed by recommendations. Check the visible SKU too.
+        first = re.search(r'gid://shopify/Product/(\d+)\b', html)
+        visible = re.sub(r'<[^>]*>', ' ', re.sub(r'<script\b.*?</script>', '', html, flags=re.I | re.S))
+        if first and re.search(r'\b' + re.escape(row['sku']) + r'\s+User Guide', ' '.join(visible.split())):
+            ids.add(first[1])
     return {normalized(url) for url in canonicals} == {actual} and ids == {row['productId']}
 
 
@@ -82,6 +88,60 @@ def french_store(host, html):
                 continue
             value = match[1].replace(',', '.')
         yield dict(field=field, value=value, unit=unit, evidence=f'{key}: {raw}', location=location)
+
+
+def localized_specs(row, html):
+    host = urlsplit(row['url']).netloc
+    if host == 'nordgreen.com':
+        for block in re.findall(r'<dl class="ogs__list">(.*?)</dl>', html, re.S):
+            for key, raw in re.findall(r'<dt>([^<]+)</dt>\s*<dd>([^<]+)</dd>', block):
+                if key == '시계 케이스' and raw == '스테인리스 스틸 316L':
+                    field, value = 'case_materials', '316L stainless steel'
+                elif key == '무브먼트' and re.fullmatch(r'Miyota [A-Z0-9-]+', raw):
+                    field, value = 'caliber_raw', raw
+                elif key == '다이얼' and raw.startswith('샌드블라스트 마감'):
+                    field, value = 'dial_finish', 'sandblasted'
+                else:
+                    continue
+                yield dict(field=field, value=value, unit='', evidence=f'{key}: {raw}',
+                           location='dl.ogs__list .ogs__row dt + dd')
+    if host != 'olivergreen.com':
+        return
+    blocks = re.findall(r'<script type="application/json" id="stape-product-data">(.*?)</script>', html, re.S)
+    if len(blocks) != 1:
+        return
+    try:
+        item = json.loads(blocks[0])
+        if str(item['id']) != row['productId'] or '/products/' + item['handle'] != urlsplit(row['url']).path:
+            return
+        specs = item['metafields']['custom']
+    except (KeyError, TypeError, ValueError):
+        return
+    if not isinstance(specs, dict):
+        return
+    for key, raw in specs.items():
+        if not isinstance(raw, str):
+            continue
+
+        def fact(field, value, unit=''):
+            return dict(field=field, value=value, unit=unit, evidence=f'{key}: {raw}',
+                        location='#stape-product-data metafields.custom.' + key)
+
+        if key == 'size' and (m := re.fullmatch(r'([\d.]+) *mm wide, ([\d.]+) *mm thick', raw)):
+            if specs.get('filter_size') == m[1] + 'mm':
+                yield fact('case_width_mm', m[1], 'mm')
+                yield fact('case_thickness_mm', m[2], 'mm')
+        if key == 'movement' and (m := re.fullmatch(r'(Miyota [A-Z0-9-]+)(?: daydate)? \(Quartz\)', raw)):
+            yield fact('caliber_raw', m[1])
+            yield fact('timekeeping_type', 'quartz')
+        if key == 'glass' and 'sapphire crystal' in raw:
+            yield fact('crystal_material', 'sapphire')
+        if key == 'dial' and 'sunray dial' in raw:
+            yield fact('dial_finish', 'sunray')
+        if key == 'case' and raw.lower().startswith('316l high precision stainless steel'):
+            yield fact('case_materials', '316L stainless steel')
+            if 'screw down caseback' in raw.lower():
+                yield fact('caseback_type', 'screw-down')
 
 
 def mathey(html):
@@ -145,8 +205,28 @@ def merge(*groups):
                 yield from values.values()
 
 
+def multiple_sizes(root, listings):
+    snapshots = defaultdict(dict)
+    for row in listings:
+        if row.get('snapshot') and row.get('sha256'):
+            snapshots[row['snapshot'], row['sha256']][row['productId']] = row['url']
+    for (name, digest), urls in snapshots.items():
+        path = root / 'current' / name
+        if path.name != name or not path.is_file():
+            continue
+        raw = path.read_bytes()
+        if sha256(raw).hexdigest() != digest:
+            raise ValueError(f'Changed catalog snapshot: {name}')
+        for product in json.loads(raw)['products']:
+            url = urls.get(str(product['id']))
+            if url and any(option['name'].lower() in ('size', 'diameter', 'case size', 'case diameter')
+                           and len(option['values']) > 1 for option in product['options']):
+                yield url
+
+
 def replay(root, listings, extractors=(independent, storefront, french_store)):
     index = {row['url']: row for row in listings}
+    mixed = set(multiple_sizes(root, index.values()))
     common, report = defaultdict(list), Counter()
     if (root / 'coverage-html.jsonl').exists():
         with (root / 'coverage-html.jsonl').open() as stream:
@@ -177,7 +257,9 @@ def replay(root, listings, extractors=(independent, storefront, french_store)):
             specific = mathey(html) if host == 'matheytissot.com' else []
             extras = [fn(host, html) for fn in extractors]
             digest = sha256(raw).hexdigest()
-            facts = list(merge(specific, *extras, common[url, digest]))
+            facts = list(merge(specific, localized_specs(index[url], html), *extras, common[url, digest]))
+            if url in mixed:
+                facts = [fact for fact in facts if not fact['field'].endswith(('_mm', '_g'))]
             report['matched' if facts else 'no_fields'] += 1
             if facts:
                 source = dict(address=response['url'], edition='official-detail/' + digest,

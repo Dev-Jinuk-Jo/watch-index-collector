@@ -29,7 +29,9 @@ _SECTIONS = {
     'deepbluewatches.com': (r'Description (?:OMNI CHRONOGRAPH|PRO SUN DIVER)', r'Free U\.S\. Shipping'),
     'jackmasonbrand.com': (r'Specifications All of the technical details', r'Attachment Material:'),
     'roamer.ch': (r'Key Features \d+(?:\.\d+)? mm case diameter', r'Watch Care'),
-    'stuhrling.com': (r'Home Stuhrling [\w .-]{1,70} Rectangle watch', r'Product Details'),
+    'stuhrling.com': (r'Stuhrling [\w .-]{1,70} Rectangle watch Sale price', r'Product Details'),
+    'zinvo.us': (r'SPECS MOVEMENT', r'Strap adjusts|On the wrist'),
+    'www.benrus.com': (r'Specifications - Case Diameter:', r'User Guide'),
     'vulcain.ch': (r'Called Vulcain Cricket|The Vulcain Cricket is a watch', r'CLICK HERE TO ORDER YOURS'),
     'avi-8.com': (r'Specifications MOVEMENT|Overview \d+ Pieces Only Per Variant', r'Warranty'),
     'humism.com': (r'Specifications Our watches are meticulously', r'Straps :'),
@@ -91,7 +93,7 @@ def extract(host, html):
 
     # The shared block on these pages includes sizes for other selectable variants.
     mixed = host == 'humism.com' or (host == 'anordain.com' and text.count('Wrist Size') > 1)
-    if not mixed:
+    if not mixed and host != 'zinvo.us':
         for field, patterns in _DIMENSIONS.items():
             # In a table "38mm Thickness 11mm" is label-first. Reversing it
             # would assign the previous cell's diameter to the thickness.
@@ -100,6 +102,26 @@ def extract(host, html):
     if host == 'stuhrling.com':
         if re.search(r'\bSKU:\s*[\w.-]+', block):
             add('case_shape', 'rectangular', heading[0])
+    if host == 'www.benrus.com':
+        measure('power_reserve_hours', r'{}-hour power reserve', 'h')
+        for m in re.finditer(r'\bETA \d{4}\b', block):
+            add('caliber_raw', m[0], m[0])
+        for m in re.finditer(r' - (\d+(?:\.\d+)?) ATM water resistance', block):
+            add('water_resistance', m[1], m[0].strip(' -'), 'atm')
+        if re.search(r'316L stainless steel (?:vertical brushed mid-)?case', block, re.I):
+            add('case_materials', '316L stainless steel', '316L stainless steel')
+        if 'Open case back' in block:
+            add('caseback_type', 'open', 'Open case back')
+    if host == 'zinvo.us':
+        measure('case_diameter_mm', r'{} MM CASE DIAMETER')
+        measure('case_thickness_mm', r'{} MM THICKNESS')
+        for m in re.finditer(r'MOVEMENT (Seiko NH\d{2}[A-Z]?), auto-winding', block):
+            add('caliber_raw', m[1], m[0])
+            add('energy_source', 'automatic', m[0])
+        for m in re.finditer(r'CASE [\d.]+mm stainless steel', block):
+            add('case_materials', 'stainless steel', m[0])
+        if 'CRYSTAL Scratch-resistant Sapphire' in block:
+            add('crystal_material', 'sapphire', 'CRYSTAL Scratch-resistant Sapphire')
     if host == 'autodromo.com':
         measure('case_diameter_mm', r'Case Diameter - {}mm')
         measure('case_thickness_mm', r'Case Thickness - {}mm')
@@ -190,7 +212,7 @@ def extract(host, html):
 
     for m in re.finditer(r'\b(?:water[ -]resistance|waterproof(?:ing)?|étanchéité|WR|Depth Rating) *(?:[:\-] *)?(\d+) *(ATM|meters?|m)\b', block, re.I):
         add('water_resistance', m[1], m[0], 'atm' if m[2].lower() == 'atm' else 'm')
-    for m in re.finditer(r'\b(\d+) *ATM (?:water resistance|Launch Edition|Crown & Glass)', block, re.I):
+    for m in re.finditer(r'(?<![.,])\b(\d+) *ATM (?:water resistance|Launch Edition|Crown & Glass)', block, re.I):
         add('water_resistance', m[1], m[0], 'atm')
 
     for pattern, field, value in (

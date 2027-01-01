@@ -9,7 +9,7 @@ import csv
 import runpy
 
 from catalog_extras import candidates
-from catalog_details import verify, mathey, merge, replay, french_store
+from catalog_details import verify, mathey, merge, replay, french_store, localized_specs
 from store_details import extract as store_details
 from fetch_official import collect
 from venezianico import detail_facts
@@ -18,6 +18,16 @@ catalog = runpy.run_path(str(Path(__file__).with_name('current-watches.py')))
 
 
 class DetailReplayTests(TestCase):
+    def test_embedded_product_is_bound_to_handle_and_id(self):
+        row = dict(url='https://olivergreen.com/products/watch', productId='123')
+        specs = dict(size='36 mm wide, 10.7mm thick', filter_size='36mm')
+        item = dict(handle='watch', id=123, metafields=dict(custom=specs))
+        page = '<script type="application/json" id="stape-product-data">' + json.dumps(item) + '</script>'
+        self.assertEqual([f['value'] for f in localized_specs(row, page)], ['36', '10.7'])
+        self.assertFalse(list(localized_specs(row, page.replace('123', '234'))))
+        self.assertFalse(list(localized_specs(row, page.replace('watch', 'other'))))
+        self.assertFalse(list(localized_specs(row, page.replace('36mm', '40mm'))))
+
     def test_identity(self):
         row = dict(url='https://www.example.com/products/watch%C2%AE', productId='123')
         address = 'https://example.com/en/products/watch%C2%AE'
@@ -61,6 +71,12 @@ class DetailReplayTests(TestCase):
                         value='39', unit='mm', evidence='Case width: 39 mm', location='tr')
             (root / 'coverage-html.jsonl').write_text(json.dumps(item))
             self.assertEqual(replay(root, listings)['matched'], 1)
+            (root / 'current').mkdir()
+            product = dict(id=123, options=[dict(name='Size', values=['39mm', '41mm'])])
+            raw = json.dumps(dict(products=[product])).encode()
+            (root / 'current/store.json').write_bytes(raw)
+            mixed = dict(listings[0], snapshot='store.json', sha256=sha256(raw).hexdigest())
+            self.assertEqual(replay(root, [mixed])['no_fields'], 1)
             (directory / 'body.bin').write_bytes(body + b' ')
             self.assertEqual(replay(root, listings)['no_fields'], 1)
 
@@ -74,6 +90,19 @@ class DetailReplayTests(TestCase):
 
 
 class IndependentDetailsTests(TestCase):
+    def test_fractional_water_resistance(self):
+        from independent_details import extract
+        page = 'Specifications - Case Diameter: 39.5 mm - 36.5 ATM water resistance - Swiss Made User Guide'
+        values = {f['field']: f['value'] for f in extract('www.benrus.com', page)}
+        self.assertEqual(values['water_resistance'], '36.5')
+
+    def test_fit_measurements_use_preceding_value(self):
+        from independent_details import extract
+        page = 'SPECS MOVEMENT Seiko NH35, auto-winding FIT CHECK 44 MM CASE DIAMETER 12 MM THICKNESS Strap adjusts'
+        values = {f['field']: f['value'] for f in extract('zinvo.us', page)}
+        self.assertEqual(values['case_diameter_mm'], '44')
+        self.assertEqual(values['case_thickness_mm'], '12')
+
     def test_multiple_options_and_recommendations_are_not_product_specs(self):
         from independent_details import extract
         page = """Technical Specifications Case Material - 316L Stainless Steel
