@@ -232,7 +232,12 @@ internal object StorefrontEvidence {
             StorefrontProduct.read(document = document, url = url, key = rule.key, mapper = mapper)
         val facts =
             if (item == null) emptyList()
-            else StorefrontSpecifications.read(document = document, key = rule.key)
+            else
+                StorefrontSpecifications.read(document = document, key = rule.key).ifEmpty {
+                    if (url.path.startsWith(prefix = "/products/") && url.rawQuery == null)
+                        ShopifySpecifications.evidence(document = document, url = url)
+                    else emptyList()
+                }
         val products = listOfNotNull(element = item?.product)
         val identity =
             item
