@@ -5,6 +5,8 @@ from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation
 import csv, hashlib, html, json, re, sqlite3
 from urllib.parse import quote
+from catalog_extras import candidates
+from catalog_details import replay
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -258,6 +260,7 @@ def database(tables):
 def main():
     OUT.mkdir(exist_ok=True)
     products, variants, holds, feeds, stats = {},{},[],[],{}
+    supplemental = []
     log=RAW/'http.json'
     http=json.loads(log.read_text()) if log.exists() else {}
     old={r['브랜드'].casefold() for r in csv.DictReader(EXISTING.open(encoding='utf-8-sig'))} if EXISTING.exists() else set()
@@ -296,6 +299,9 @@ def main():
                 if result!='watch':
                     holds.append(dict(common,reason=result));continue
                 specs=specifications(k,p,title,body)
+                if not specs.keys() - {'case_size', 'title_size', 'band_width'}:
+                    sku = (active[0].get('sku') or '').strip() if len(active) == 1 else ''
+                    supplemental.extend(candidates(dict(store=k, url=path, sku=sku), p, body))
                 series=common['vendor'] if k in ('spinnaker','avi8','nubeo') else common['category'] if k=='doxa' else ''
                 common['original_name']=title
                 if series and series.lower() not in title.lower():common['name']=series+' · '+title
@@ -327,6 +333,13 @@ def main():
         for row in service_rows(products,variants):
             stream.write(json.dumps(row,ensure_ascii=False)+'\n')
     staged.replace(OUT/'service.jsonl')
+    with (OUT/'supplemental.tmp').open('w', encoding='utf-8') as stream:
+        for fact in supplemental:
+            stream.write(json.dumps(fact, ensure_ascii=False)+'\n')
+    (OUT/'supplemental.tmp').replace(OUT/'supplemental.jsonl')
+    if RAW == ROOT/'.run/current' and (ROOT/'.run/coverage-detail').is_dir():
+        with (OUT/'service.jsonl').open() as stream:
+            print('Detail coverage', replay(ROOT/'.run', map(json.loads, stream)))
     options=defaultdict(list)
     for v in variants.values():
         options[v['brand'],v['product_id']].append([v['sku'],v['option']])

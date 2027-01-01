@@ -5,15 +5,127 @@ from tempfile import TemporaryDirectory
 from unittest import TestCase, skipUnless
 from unittest.mock import patch
 import json
+import csv
 import runpy
 
+from catalog_extras import candidates
+from catalog_details import verify, mathey, merge, replay, french_store
+from store_details import extract as store_details
 from fetch_official import collect
 from venezianico import detail_facts
 
 catalog = runpy.run_path(str(Path(__file__).with_name('current-watches.py')))
 
 
+class DetailReplayTests(TestCase):
+    def test_identity(self):
+        row = dict(url='https://www.example.com/products/watch%C2%AE', productId='123')
+        address = 'https://example.com/en/products/watch%C2%AE'
+        page = '<link rel="canonical" href="https://www.example.com/en/products/watch%c2%ae">"rtyp":"product","rid":123</html>'
+        self.assertTrue(verify(row, address, page))
+        self.assertFalse(verify(row, address, page.replace('123', '234')))
+        self.assertFalse(verify(row, address, page.replace('watch', 'another')))
+        self.assertFalse(verify(row, address.replace('example', 'other'), page.replace('example', 'other')))
+        self.assertFalse(verify(row, address, page[:-7]))
+        translated = address.replace('watch', 'montre')
+        translated_page = page.replace('watch', 'montre')
+        self.assertFalse(verify(row, translated, translated_page))
+        self.assertTrue(verify(row, translated, translated_page, translated))
+        self.assertFalse(verify(row, translated, translated_page.replace('123', '456'), translated))
+
+    def test_case_and_movement_are_distinct(self):
+        page = """<div class="product-tabs__table-row-title">Détail du mouvement</div>
+        <div class="product-tabs__table-row-value">Diamètre : 34,5 mm</div>
+        <div class="product-tabs__table-row-title">Dimensions (diamètre boîtier en mm)</div>
+        <div class="product-tabs__table-row-value">44</div>"""
+        self.assertEqual([f['value'] for f in french_store('pequignet.com', page)], ['44'])
+
+    def test_store_table_stops_before_recommendations(self):
+        table = """<dl class="specification-rows"><dt>Case Thickness</dt><dd>8.5 mm</dd></dl>"""
+        page = '<main><h1>Watch</h1>' + table + '<product-recommendations>' + table.replace(
+            '8.5', '19') + '</product-recommendations></main>'
+        self.assertEqual([f['value'] for f in store_details('mvmt.com', page)], ['8.5'])
+        self.assertEqual(store_details('mvmt.com', page.replace('Watch', 'Strap')), [])
+
+    def test_common_facts_are_bound_to_the_body(self):
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            directory = root / 'coverage-detail/example.com/watch'
+            directory.mkdir(parents=True)
+            url = 'https://example.com/products/watch'
+            body = f'<link rel="canonical" href="{url}">"rtyp":"product","rid":123</html>'.encode()
+            (directory / 'body.bin').write_bytes(body)
+            (directory / 'response.json').write_text(json.dumps(dict(url=url, status=200)))
+            listings = [dict(url=url, productId='123')]
+            item = dict(url=url, bodySha256=sha256(body).hexdigest(), field='case_width',
+                        value='39', unit='mm', evidence='Case width: 39 mm', location='tr')
+            (root / 'coverage-html.jsonl').write_text(json.dumps(item))
+            self.assertEqual(replay(root, listings)['matched'], 1)
+            (directory / 'body.bin').write_bytes(body + b' ')
+            self.assertEqual(replay(root, listings)['no_fields'], 1)
+
+    def test_dedicated_table(self):
+        page = """<ul class="features"><li><span>Movement Name:</span> Ronda 515</li>
+        <li><span>Lug to Lug:</span> 7mm</li><li><span>Water Resistance:</span> 5 ATM</li></ul>"""
+        facts = list(merge(mathey(page)))
+        self.assertEqual([(f['field'], f['value']) for f in facts],
+                         [('caliber_raw', 'Ronda 515'), ('water_resistance', '5')])
+        self.assertEqual(list(merge([facts[0], dict(facts[0], value='Other')])), [])
+
+
+class IndependentDetailsTests(TestCase):
+    def test_multiple_options_and_recommendations_are_not_product_specs(self):
+        from independent_details import extract
+        page = """Technical Specifications Case Material - 316L Stainless Steel
+        Lug To Lug - 40.8mm Case Thickness - 15.9mm (Automatic) and 13mm (quartz)
+        Movement - Automatic or meca-quartz Crystal - Domed Sapphire Crystal
+        Water Resistance - 10ATM/100m Warranty Related products Diameter 26mm"""
+        facts = {row['field']: row['value'] for row in extract('www.stratonwc.com', page)}
+        self.assertEqual(facts, {'lug_to_lug_mm': '40.8', 'water_resistance': '10',
+                                 'case_materials': '316L steel', 'crystal_material': 'sapphire'})
+        self.assertEqual(extract('www.dwiss.com', page), [])
+
+    @skipUnless((catalog['ROOT'] / '.run/coverage-detail').exists(), 'No local detail snapshots')
+    def test_independent_saved_html(self):
+        from independent_details import extract, _SECTIONS
+        root = catalog['ROOT'] / '.run/coverage-detail'
+        counts = Counter()
+        for host in _SECTIONS:
+            for file in sorted((root / host).glob('*/body.bin')):
+                meta = file.with_name('response.json')
+                if not meta.exists() or json.loads(meta.read_text())['status'] != 200:
+                    continue
+                rows = extract(host, file.read_text(errors='replace'))
+                values = {row['field']: row['value'] for row in rows}
+                self.assertEqual(len(values), len(rows))
+                if file.parent.name == 'kato':
+                    self.assertNotIn('case_diameter_mm', values)
+                    self.assertNotIn('case_thickness_mm', values)
+                    self.assertEqual(values['water_resistance'], '5')
+                if file.parent.name == '1964-gran-turismo-chronograph':
+                    self.assertEqual(values['crystal_material'], 'mineral')
+                    self.assertEqual(values['lug_to_lug_mm'], '44.7')
+                if file.parent.name == 'hudson-38-gmt-mkii-m1-3-3':
+                    self.assertEqual(values['case_diameter_mm'], '38')
+                    self.assertEqual(values['case_thickness_mm'], '11')
+                    self.assertEqual(values['caliber_raw'], 'Sellita SW330-2')
+                counts['pages' if rows else 'empty'] += 1
+                counts['values'] += len(rows)
+        print('Independent details:', dict(counts))
+
+
 class CatalogTests(TestCase):
+    def test_extra_fields_require_explicit_consistent_evidence(self):
+        row = dict(store='oliver', url='https://example.com/products/blue-dial')
+        item = dict(title='Pilot 40mm', handle='blue-dial', options=[], tags=[])
+        self.assertEqual([f['field'] for f in candidates(row, item, '')], ['dial_colors'])
+        self.assertEqual(candidates(row, item, 'White dial'), [])
+        item.update(handle='blue-strap', options=[dict(name='Movement', values=[
+            'SW210 (hand wound)', 'G101 (automatic)'])])
+        self.assertEqual(candidates(row, item, ''), [])
+        item['options'][0]['values'] = ['G101 (automatic)', 'Decorated G101 (automatic)']
+        self.assertEqual([f['value'] for f in candidates(row, item, '')], ['G101', 'automatic'])
+
     def classify(self, name='Pilot', category='Watches', body='', tags=()):
         item = dict(product_type=category, vendor='Brand', handle='pilot', tags=tags)
         return catalog['kind']('testbrand', item, name, body)
@@ -181,6 +293,13 @@ class SnapshotTests(TestCase):
         source = None
         added, removed = Counter(), Counter()
         checked = []
+        extra = []
+        imported = catalog['ROOT'] / '.run/dev-drafts/catalog/import.tsv'
+        drafts = set()
+        if imported.exists():
+            with imported.open() as stream:
+                drafts = {(store, product) for store, product, status, *_ in csv.reader(stream, delimiter='\t')
+                          if status == 'DRAFT'}
         total = before = after = lost = 0
         unsupported = {'title_size', 'case_size', 'band_width'}
         with (catalog['OUT'] / 'service.jsonl').open() as stream:
@@ -199,6 +318,8 @@ class SnapshotTests(TestCase):
                 old = row['facts'].keys() - unsupported
                 new = facts.keys() - unsupported
                 checked.append(dict(row, facts=facts))
+                if not new and row['store'] != 'venezianico' and (row['store'], row['productId']) in drafts:
+                    extra.extend(candidates(row, item, body))
                 for key in new - old:
                     evidence = facts[key]['evidence']
                     self.assertTrue(evidence and (evidence in title or evidence in body or evidence == catalog['text'](item['vendor'])), (row['url'], evidence))
@@ -218,3 +339,12 @@ class SnapshotTests(TestCase):
             for row in checked:
                 stream.write(json.dumps(row, ensure_ascii=False) + '\n')
         (output / 'service.tmp').replace(output / 'service.jsonl')
+        if (output.parent / 'coverage-detail').is_dir():
+            print('Detail coverage', replay(output.parent, checked))
+        if drafts:
+            print('Extra products:', len({f['url'] for f in extra}), Counter(f['field'] for f in extra))
+            with (output / 'coverage.tmp').open('w', encoding='utf-8') as stream:
+                for fact in extra:
+                    self.assertTrue(fact['evidence'] and len(fact['evidence']) <= 140, fact)
+                    stream.write(json.dumps(fact, ensure_ascii=False) + '\n')
+            (output / 'coverage.tmp').replace(output.parent / 'coverage-extra.jsonl')
